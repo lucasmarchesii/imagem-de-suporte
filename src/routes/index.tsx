@@ -25,13 +25,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Mochilas, estojos, adesivos e vestuário anime selecionados à mão para a volta às aulas.",
+          "Mochilas, cadernos, lancheiras, estojos e acessórios anime selecionados à mão para a volta às aulas.",
       },
       { property: "og:title", content: "Sekai Paper — Volta às aulas no modo anime" },
       {
         property: "og:description",
         content:
-          "Curadoria de volta às aulas no modo anime: mochilas, estojos, adesivos e vestuário selecionados à mão.",
+          "Curadoria de volta às aulas no modo anime: mochilas, cadernos, lancheiras e acessórios selecionados à mão.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -145,8 +145,8 @@ function Index() {
             </div>
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t-2 border-dashed border-border pt-6">
               {[
-                ["5", "universos de anime"],
-                ["6", "produtos selecionados"],
+                ["7", "universos de anime"],
+                ["16", "produtos selecionados"],
                 ["100%", "curadoria anime"],
               ].map(([value, label]) => (
                 <div key={label}>

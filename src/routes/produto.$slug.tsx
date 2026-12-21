@@ -172,6 +172,11 @@ function ProductPage() {
           <p className="mt-3 text-lg text-muted-foreground">{product.summary}</p>
 
           <div className="mt-6 rounded-xl border-2 border-ink bg-card p-5">
+            {product.oldPrice ? (
+              <span className="mr-3 align-middle text-lg font-semibold text-muted-foreground line-through">
+                {formatBRL(product.oldPrice)}
+              </span>
+            ) : null}
             <span className="font-display text-4xl text-ink">{formatBRL(product.price)}</span>
             <p className="mt-2 text-sm text-muted-foreground">
               preço consultado em 21/12/2026 · confira o valor final ao finalizar

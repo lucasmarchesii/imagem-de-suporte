@@ -11,7 +11,7 @@ export const Route = createFileRoute("/colecoes")({
       {
         name: "description",
         content:
-          "Achados de One Piece, Naruto, Dragon Ball, Jujutsu Kaisen e Studio Ghibli para montar seu material escolar.",
+          "Achados de One Piece, Naruto, Pokémon, Demon Slayer, Dragon Ball, Jujutsu Kaisen e Studio Ghibli para montar seu material escolar.",
       },
       { property: "og:title", content: "Coleções de anime — Sekai Paper" },
       {

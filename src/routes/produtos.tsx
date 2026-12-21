@@ -80,7 +80,7 @@ export const Route = createFileRoute("/produtos")({
       { property: "og:title", content: "Todos os produtos — Sekai Paper" },
       {
         property: "og:description",
-        content: "Mochilas, estojos, adesivos e vestuário anime selecionados.",
+        content: "Mochilas, cadernos, lancheiras, estojos e acessórios anime selecionados.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

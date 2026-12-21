@@ -6,7 +6,13 @@
  * As imagens são ilustrativas do tema/produto; confira as fotos reais no anúncio.
  */
 
-export type CategoryId = "mochilas" | "estojos" | "acessorios" | "vestuario";
+export type CategoryId =
+  | "mochilas"
+  | "cadernos"
+  | "lancheiras"
+  | "estojos"
+  | "acessorios"
+  | "vestuario";
 
 export type Category = {
   id: CategoryId;
@@ -17,7 +23,13 @@ export type Category = {
 };
 
 export type CollectionId =
-  "one-piece" | "studio-ghibli" | "naruto" | "dragon-ball" | "jujutsu-kaisen";
+  | "one-piece"
+  | "studio-ghibli"
+  | "naruto"
+  | "dragon-ball"
+  | "jujutsu-kaisen"
+  | "pokemon"
+  | "demon-slayer";
 
 export type Collection = {
   id: CollectionId;
@@ -35,6 +47,8 @@ export type Product = {
   collection: CollectionId;
   /** Preço visto na loja parceira, em centavos. Pode variar. */
   price: number;
+  /** Preço anterior exibido no anúncio, em centavos, quando houver. */
+  oldPrice?: number;
   image: string;
   imageAlt: string;
   summary: string;
@@ -45,6 +59,7 @@ export type Product = {
   affiliateUrl: string;
   bestSeller: boolean;
   featured: boolean;
+  isNew?: boolean;
   createdAt: string;
 };
 
@@ -55,6 +70,20 @@ export const categories: Category[] = [
     short: "Mochilas",
     kana: "リュック",
     image: "/produtos/mochila-one-piece-luffy.webp",
+  },
+  {
+    id: "cadernos",
+    name: "Cadernos Anime",
+    short: "Cadernos",
+    kana: "ノート",
+    image: "/produtos/kit-cadernos-one-piece.webp",
+  },
+  {
+    id: "lancheiras",
+    name: "Lancheiras Anime",
+    short: "Lancheiras",
+    kana: "ランチ",
+    image: "/produtos/lancheira-naruto-akatsuki.webp",
   },
   {
     id: "estojos",
@@ -107,6 +136,20 @@ export const collections: Collection[] = [
     theme: "Energia amaldiçoada",
     description: "Chamas roxas e azul elétrico para um visual sombrio e urbano.",
     image: "/produtos/colecao-jujutsu.jpg",
+  },
+  {
+    id: "pokemon",
+    name: "Pokémon",
+    theme: "Choque de fofura",
+    description: "Amarelo elétrico e muita energia para capturar o ano letivo inteiro.",
+    image: "/produtos/colecao-pokemon.webp",
+  },
+  {
+    id: "demon-slayer",
+    name: "Demon Slayer",
+    theme: "Respiração e sakura",
+    description: "Xadrez verde, bambu e flores de cerejeira para estudar com foco de caçador.",
+    image: "/produtos/colecao-demon-slayer.webp",
   },
   {
     id: "studio-ghibli",
@@ -260,6 +303,250 @@ export const products: Product[] = [
     affiliateUrl: "https://meli.la/2DzRPMW",
     bestSeller: false,
     featured: false,
+    createdAt: "2026-12-21",
+  },
+  {
+    id: "kit-rodinha-naruto",
+    slug: "kit-mochila-rodinha-naruto-lancheira-estojo",
+    name: "Kit Mochila Rodinha Naruto + Lancheira + Estojo",
+    category: "mochilas",
+    collection: "naruto",
+    price: 18890,
+    image: "/produtos/kit-rodinha-naruto.webp",
+    imageAlt:
+      "Kit preto e laranja com mochila de rodinha, lancheira e estojo em tema ninja (imagem ilustrativa)",
+    summary: "Kit completo de rodinha com lancheira e estojo combinando, para a criançada ninja.",
+    description:
+      "O kit que resolve a lista de uma vez: mochila de rodinha em preto e laranja com clima de Naruto, acompanhada de lancheira e estojo no mesmo tema. Rodinha poupa as costas nos dias de material pesado. Confira medidas, itens inclusos, variações e avaliações antes de finalizar.",
+    details: [
+      "Três peças combinando no mesmo tema",
+      "Rodinha para os dias de mochila pesada",
+      "Preto e laranja que disfarça o uso diário",
+    ],
+    affiliateUrl: "https://meli.la/1WP9ujL",
+    bestSeller: false,
+    featured: true,
+    isNew: true,
+    createdAt: "2026-12-21",
+  },
+  {
+    id: "mochila-rodinha-pikachu",
+    slug: "mochila-rodinha-pikachu",
+    name: "Mochila Rodinha Pikachu",
+    category: "mochilas",
+    collection: "pokemon",
+    price: 15344,
+    oldPrice: 16500,
+    image: "/produtos/mochila-rodinha-pikachu.webp",
+    imageAlt:
+      "Mochila de rodinha amarela com orelhas e raios, inspirada no Pikachu (imagem ilustrativa)",
+    summary: "Mochila de rodinha amarela do Pikachu, impossível de perder de vista na escola.",
+    description:
+      "Amarelo elétrico, orelhas no topo e raios por todo lado: a mochila de rodinha inspirada no Pikachu é daquelas que a criança escolhe sozinha e não quer largar. Confira medidas, compartimentos, variações e avaliações antes de finalizar.",
+    details: [
+      "Visual Pikachu em amarelo bem vivo",
+      "Rodinha para aliviar o peso nas costas",
+      "Fácil de reconhecer no meio da turma",
+    ],
+    affiliateUrl: "https://meli.la/2jPQyfR",
+    bestSeller: false,
+    featured: true,
+    isNew: true,
+    createdAt: "2026-12-21",
+  },
+  {
+    id: "mochila-demon-slayer-nezuko",
+    slug: "mochila-demon-slayer-nezuko",
+    name: "Mochila Demon Slayer Nezuko",
+    category: "mochilas",
+    collection: "demon-slayer",
+    price: 15094,
+    oldPrice: 15892,
+    image: "/produtos/mochila-demon-slayer-nezuko.webp",
+    imageAlt:
+      "Mochila rosa e preta com bambu, flores de cerejeira e padrão geométrico inspirado na Nezuko (imagem ilustrativa)",
+    summary: "Mochila rosa e preta inspirada na Nezuko, com bambu e flores de cerejeira.",
+    description:
+      "Para quem prefere o lado delicado de Demon Slayer: mochila em rosa e preto com referências à Nezuko, entre bambu, sakura e padrões geométricos. Confira medidas, compartimentos, variações, prazo e avaliações antes de finalizar.",
+    details: [
+      "Tema Nezuko em rosa e preto",
+      "Estampa delicada, diferente do comum",
+      "Boa para escola e passeios",
+    ],
+    affiliateUrl: "https://meli.la/1gLXcKg",
+    bestSeller: false,
+    featured: true,
+    isNew: true,
+    createdAt: "2026-12-21",
+  },
+  {
+    id: "kit-cadernos-naruto-animativa",
+    slug: "kit-4-cadernos-brochurao-naruto-animativa",
+    name: "Kit 4 Cadernos Brochurão Naruto Animativa",
+    category: "cadernos",
+    collection: "naruto",
+    price: 11990,
+    image: "/produtos/kit-cadernos-naruto.webp",
+    imageAlt:
+      "Pilha de quatro cadernos grandes laranja e preto com símbolo ninja em espiral (imagem ilustrativa)",
+    summary: "Kit com 4 cadernos brochurão do Naruto para cobrir as matérias do ano.",
+    description:
+      "Quatro cadernos grandes de uma vez, em laranja e preto com o clima ninja de Naruto: o tipo de kit que evita a correria de comprar caderno picado em janeiro. Confira número de folhas, pautado, capas da variação e avaliações antes de finalizar.",
+    details: [
+      "Quatro cadernos em uma compra só",
+      "Formato brochurão, espaço de sobra",
+      "Capas no tema Naruto",
+    ],
+    affiliateUrl: "https://meli.la/2MLnbar",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-21",
+  },
+  {
+    id: "lancheira-naruto-akatsuki",
+    slug: "lancheira-termica-naruto-akatsuki",
+    name: "Lancheira Térmica Naruto Akatsuki",
+    category: "lancheiras",
+    collection: "naruto",
+    price: 9592,
+    oldPrice: 11990,
+    image: "/produtos/lancheira-naruto-akatsuki.webp",
+    imageAlt:
+      "Lancheira térmica preta com nuvens vermelhas no estilo Akatsuki (imagem ilustrativa)",
+    summary: "Lancheira térmica preta com as nuvens vermelhas da Akatsuki.",
+    description:
+      "O lanche também entra no clima: lancheira térmica preta com as nuvens vermelhas da Akatsuki, para combinar com a mochila Naruto ou roubar a cena sozinha. Confira medidas, capacidade, revestimento interno e avaliações antes de finalizar.",
+    details: [
+      "Estampa Akatsuki em preto e vermelho",
+      "Modelo térmico para o lanche do dia",
+      "Combina com a mochila Naruto da vitrine",
+    ],
+    affiliateUrl: "https://meli.la/1iKborc",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-21",
+  },
+  {
+    id: "kit-cadernos-one-piece",
+    slug: "kit-5-cadernos-brochura-one-piece",
+    name: "Kit 5 Cadernos Brochura One Piece",
+    category: "cadernos",
+    collection: "one-piece",
+    price: 9428,
+    oldPrice: 18000,
+    image: "/produtos/kit-cadernos-one-piece.webp",
+    imageAlt:
+      "Cinco cadernos de espiral abertos em leque com navio pirata, ondas e chapéu de palha (imagem ilustrativa)",
+    summary: "Kit com 5 cadernos brochura de One Piece, um para cada frente da tripulação.",
+    description:
+      "Cinco cadernos com o espírito pirata de One Piece para organizar as matérias sem misturar tudo no mesmo lugar. Kit assim costuma sair bem mais em conta que caderno avulso. Confira folhas, capas, pautado e avaliações antes de finalizar.",
+    details: [
+      "Cinco cadernos para separar as matérias",
+      "Capas no tema One Piece",
+      "Kit prático para o ano inteiro",
+    ],
+    affiliateUrl: "https://meli.la/2voyZuh",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-21",
+  },
+  {
+    id: "kit-material-escolar-naruto",
+    slug: "kit-material-escolar-completo-naruto",
+    name: "Kit Material Escolar Completo Naruto",
+    category: "cadernos",
+    collection: "naruto",
+    price: 8890,
+    image: "/produtos/kit-material-naruto.webp",
+    imageAlt:
+      "Kit escolar laranja e preto com caderno, estojo, canetas, lápis, borracha e apontador em tema ninja (imagem ilustrativa)",
+    summary: "Kit de material escolar no tema Naruto para começar o ano sem faltar nada.",
+    description:
+      "Aquele kit pronto para quem quer resolver a papelaria de uma vez, tudo no clima ninja de Naruto e combinando entre si. Confira a lista exata de itens inclusos, quantidades, variações e avaliações antes de finalizar.",
+    details: [
+      "Papelaria reunida em um kit só",
+      "Tema Naruto combinando nas peças",
+      "Ótimo como presente de volta às aulas",
+    ],
+    affiliateUrl: "https://meli.la/13YSRu6",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-21",
+  },
+  {
+    id: "caderno-demon-slayer-tilibra",
+    slug: "caderno-universitario-demon-slayer-tilibra-10-materias",
+    name: "Caderno Universitário Demon Slayer Tilibra 10 Matérias",
+    category: "cadernos",
+    collection: "demon-slayer",
+    price: 6260,
+    image: "/produtos/caderno-demon-slayer.webp",
+    imageAlt:
+      "Caderno universitário de espiral com xadrez verde e preto, ondas e espada (imagem ilustrativa)",
+    summary: "Caderno universitário de 10 matérias com xadrez verde e ondas de Demon Slayer.",
+    description:
+      "O caderno sério da vitrine: universitário de 10 matérias com o xadrez verde e as ondas que remetem a Demon Slayer, para quem leva a escola (ou a faculdade) no modo caçador. Confira folhas, divisórias, capa da variação e avaliações antes de finalizar.",
+    details: [
+      "10 matérias em um caderno só",
+      "Xadrez verde marcante de Demon Slayer",
+      "Formato universitário para o dia a dia",
+    ],
+    affiliateUrl: "https://meli.la/24rqDwB",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-21",
+  },
+  {
+    id: "luminaria-led-naruto",
+    slug: "luminaria-led-3d-naruto",
+    name: "Luminária LED 3D Naruto",
+    category: "acessorios",
+    collection: "naruto",
+    price: 5990,
+    image: "/produtos/luminaria-naruto.webp",
+    imageAlt:
+      "Luminária LED laranja em silhueta de herói ninja acesa sobre mesa de estudos (imagem ilustrativa)",
+    summary: "Luminária LED em silhueta ninja para deixar a mesa de estudos com aura.",
+    description:
+      "Não é item da lista escolar, é item de quarto: luminária LED com silhueta em clima Naruto para acompanhar leitura, estudo e maratona de episódio. Confira tamanho, cores de luz, alimentação e avaliações antes de finalizar.",
+    details: [
+      "Luz decorativa para mesa ou cabeceira",
+      "Silhueta ninja em laranja vibrante",
+      "Presente fácil para fã de Naruto",
+    ],
+    affiliateUrl: "https://meli.la/2vMT4XN",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-21",
+  },
+  {
+    id: "caneca-magica-one-piece",
+    slug: "caneca-magica-one-piece-350ml",
+    name: "Caneca Mágica One Piece 350 ml",
+    category: "acessorios",
+    collection: "one-piece",
+    price: 3000,
+    image: "/produtos/caneca-one-piece.webp",
+    imageAlt:
+      "Caneca preta com navio pirata e ondas revelados na estampa, soltando vapor (imagem ilustrativa)",
+    summary: "Caneca mágica preta de One Piece que revela a arte com bebida quente.",
+    description:
+      "A caneca que vira truque: preta por fora, ela revela a arte em clima One Piece quando entra bebida quente. Perfeita para o café do estudo ou para presentear um fã. Confira capacidade, material, cuidados de lavagem e avaliações antes de finalizar.",
+    details: [
+      "Efeito mágico com bebida quente",
+      "Tema pirata de One Piece",
+      "Complemento barato para a mesa de estudos",
+    ],
+    affiliateUrl: "https://meli.la/2Gtxzny",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
     createdAt: "2026-12-21",
   },
 ];

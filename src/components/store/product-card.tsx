@@ -6,11 +6,11 @@ import { collectionName, type Product } from "@/data/catalog";
 import { formatBRL } from "@/lib/format";
 
 export function ProductBadges({ product }: { product: Product }) {
-  if (!product.bestSeller && !product.featured) return null;
+  if (!product.bestSeller && !product.featured && !product.isNew) return null;
   return (
     <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-col items-start gap-1.5">
       <span className="rounded-md border-2 border-ink bg-flame px-2 py-0.5 text-[0.65rem] font-extrabold uppercase tracking-wider text-flame-foreground">
-        {product.bestSeller ? "Favorito" : "Destaque"}
+        {product.bestSeller ? "Favorito" : product.isNew ? "Novo" : "Destaque"}
       </span>
     </div>
   );
@@ -44,7 +44,12 @@ export function ProductCard({ product }: { product: Product }) {
             {product.name}
           </Link>
         </h3>
-        <div className="mt-auto pt-2">
+        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-2">
+          {product.oldPrice ? (
+            <span className="text-sm font-semibold text-muted-foreground line-through">
+              {formatBRL(product.oldPrice)}
+            </span>
+          ) : null}
           <span className="text-xl font-extrabold text-ink">{formatBRL(product.price)}</span>
         </div>
         <Button variant="manga" className="mt-3 w-full" asChild>
