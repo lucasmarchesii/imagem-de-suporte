@@ -39,19 +39,18 @@ const pages: Record<string, InfoPage> = {
   sobre: {
     title: "Sobre a Sekai Paper",
     description:
-      "Vitrine de volta às aulas no modo anime, com produtos selecionados e compra na loja parceira.",
+      "A curadoria anime da Sekai Paper para a volta às aulas.",
     body: (
       <>
         <p>
-          A Sekai Paper é uma vitrine de recomendação de produtos de volta às aulas e vestuário com
-          tema anime. A gente seleciona os itens, mostra preço de referência e prós, e o botão leva
-          você para finalizar a compra na loja parceira (Mercado Livre), onde acontecem pagamento,
-          entrega, troca e garantia.
+          A Sekai Paper seleciona achados de volta às aulas e vestuário com tema anime para você
+          montar seu kit sem garimpar a internet inteira. A gente pesquisa, compara e indica os
+          favoritos; ao clicar em comprar, você finaliza no Mercado Livre, onde acontecem
+          pagamento, entrega, troca e garantia.
         </p>
         <p>
-          Não vendemos diretamente, não temos estoque e não processamos pagamento neste site. As
-          imagens são ilustrativas do tema/produto; confira sempre as fotos reais no anúncio da loja
-          parceira.
+          Não produzimos nem vendemos diretamente: nosso trabalho é a curadoria. As imagens são
+          ilustrativas; confira sempre as fotos reais antes de finalizar.
         </p>
         <h2>Contato</h2>
         {contact}
@@ -64,9 +63,9 @@ const pages: Record<string, InfoPage> = {
     body: (
       <>
         <p>
-          Dúvida sobre a vitrine, sugestão de produto ou link quebrado? Chama a gente. Para dúvidas
-          sobre um pedido já feito (entrega, troca, reembolso), fale direto com a loja parceira onde
-          a compra foi finalizada, porque é ela quem vende e entrega.
+          Dúvida sobre um produto, sugestão ou link quebrado? Chama a gente. Para dúvidas sobre um
+          pedido já feito (entrega, troca, reembolso), fale direto com a loja onde a compra foi
+          finalizada, porque é ela quem vende e entrega.
         </p>
         {contact}
       </>
@@ -78,7 +77,7 @@ const pages: Record<string, InfoPage> = {
     body: (
       <>
         <p>
-          Este site é uma vitrine de afiliado. Não vendemos produtos aqui, não coletamos dados de
+          Este site é uma vitrine de curadoria com links de afiliado (#publi). Não vendemos produtos aqui, não coletamos dados de
           pagamento e não pedimos cadastro para navegar ou clicar nos produtos.
         </p>
         <h2>O que pode ser coletado</h2>
@@ -92,11 +91,11 @@ const pages: Record<string, InfoPage> = {
             ao contato.
           </li>
         </ul>
-        <h2>Links para lojas parceiras</h2>
+        <h2>Links externos</h2>
         <p>
-          Ao clicar em um produto, você vai para a loja parceira (por exemplo, Mercado Livre), que
-          tem a própria política de privacidade e processa a compra. Não controlamos o tratamento de
-          dados feito por ela.
+          Ao clicar em comprar, você vai para a loja do anúncio (por exemplo, Mercado Livre), que
+          tem a própria política de privacidade e processa a compra. Não controlamos o tratamento
+          de dados feito por ela.
         </p>
         <h2>Seus direitos</h2>
         <p>
@@ -121,11 +120,11 @@ const pages: Record<string, InfoPage> = {
         <p>
           A Sekai Paper é uma vitrine de recomendação. Não há venda direta, carrinho ou checkout
           neste site: a compra, o pagamento, a entrega, a troca e a garantia acontecem na loja
-          parceira indicada em cada produto.
+          indicada em cada produto.
         </p>
         <ul>
           <li>
-            Preços, disponibilidade, frete e condições podem mudar na loja parceira sem aviso.
+            Preços, disponibilidade, frete e condições podem mudar sem aviso prévio.
           </li>
           <li>Imagens são ilustrativas; confira fotos, medidas e descrição reais no anúncio.</li>
           <li>
@@ -150,9 +149,9 @@ const pages: Record<string, InfoPage> = {
       <>
         <p>
           #publi — A Sekai Paper participa de programas de afiliados. Ao comprar pelos links deste
-          site, posso receber comissão sem custo adicional para você. Preços e disponibilidade podem
-          mudar na loja parceira. Os produtos são vendidos e entregues pela loja parceira; trocas e
-          garantia são com ela. Não são produtos oficiais nem licenciados das franquias citadas.
+          site, podemos receber comissão sem custo adicional para você. Preços e disponibilidade
+          podem mudar sem aviso. Quem vende e entrega é a loja do anúncio; trocas e garantia são
+          com ela. Não são produtos oficiais nem licenciados das franquias citadas.
         </p>
         <p>
           A comissão não muda o preço que você paga. Mesmo assim, compare sempre preço final, frete,

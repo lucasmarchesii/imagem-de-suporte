@@ -174,7 +174,7 @@ function ProductPage() {
           <div className="mt-6 rounded-xl border-2 border-ink bg-card p-5">
             <span className="font-display text-4xl text-ink">{formatBRL(product.price)}</span>
             <p className="mt-2 text-sm text-muted-foreground">
-              preço na loja parceira, pode variar · confira preço final e frete no anúncio
+              preço consultado em 21/12/2026 · confira o valor final ao finalizar
             </p>
           </div>
 
@@ -184,26 +184,23 @@ function ProductPage() {
               Comprar no {product.storeName}
             </a>
           </Button>
-          <p className="mt-2 text-center text-xs text-muted-foreground">
-            #publi · link de afiliado, sem custo extra para você
-          </p>
 
           <div className="mt-6 rounded-xl border-2 border-border bg-card p-5">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink">
-              Compra na loja parceira
+              Compra protegida
             </h2>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
-                <ShieldCheck className="size-4 shrink-0 text-primary" /> Pagamento e entrega feitos
-                pelo {product.storeName}
+                <ShieldCheck className="size-4 shrink-0 text-primary" /> Compra protegida pelo{" "}
+                {product.storeName}
               </li>
               <li className="flex items-center gap-2">
-                <RefreshCcw className="size-4 shrink-0 text-primary" /> Troca, devolução e garantia
-                direto com a loja parceira
+                <RefreshCcw className="size-4 shrink-0 text-primary" /> Troca e garantia conforme o
+                anúncio
               </li>
               <li className="flex items-center gap-2">
-                <Check className="size-4 shrink-0 text-primary" /> Confira preço final, frete,
-                medidas e avaliações no anúncio
+                <Check className="size-4 shrink-0 text-primary" /> Confira preço final, medidas e
+                avaliações antes de finalizar
               </li>
             </ul>
           </div>
@@ -221,7 +218,7 @@ function ProductPage() {
             </ul>
             <p className="mt-5 text-xs text-muted-foreground">
               Imagem ilustrativa. Não é um produto oficial nem licenciado da franquia citada;
-              confira as fotos reais e todos os detalhes na página do {product.storeName}.
+              confira as fotos reais e todos os detalhes antes de finalizar.
             </p>
           </div>
         </div>

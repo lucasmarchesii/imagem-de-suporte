@@ -25,13 +25,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Mochilas, estojos, adesivos e vestuário anime selecionados, com compra segura na loja parceira. Links de afiliado (#publi).",
+          "Mochilas, estojos, adesivos e vestuário anime selecionados à mão para a volta às aulas.",
       },
       { property: "og:title", content: "Sekai Paper — Volta às aulas no modo anime" },
       {
         property: "og:description",
         content:
-          "Produtos de volta às aulas no modo anime, selecionados à mão e vendidos pela loja parceira.",
+          "Curadoria de volta às aulas no modo anime: mochilas, estojos, adesivos e vestuário selecionados à mão.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -58,28 +58,28 @@ export const Route = createFileRoute("/")({
 const benefits = [
   {
     icon: ShieldCheck,
-    title: "Compra segura na loja parceira",
-    text: "Pagamento e entrega feitos pelo Mercado Livre.",
+    title: "Compra protegida",
+    text: "Pagamento e entrega pelo Mercado Livre.",
   },
   {
     icon: CreditCard,
-    title: "Preço conferido no anúncio",
-    text: "Preço e frete finais aparecem na página do produto.",
+    title: "Preço conferido",
+    text: "Valor final confirmado ao finalizar a compra.",
   },
   {
     icon: BadgeCheck,
-    title: "Produtos selecionados",
-    text: "Curadoria manual de itens de volta às aulas anime.",
+    title: "Selecionado à mão",
+    text: "Curadoria anime para a volta às aulas.",
   },
   {
     icon: Headset,
     title: "Contato direto",
-    text: "Dúvida sobre a vitrine? Chama no e-mail ou WhatsApp.",
+    text: "Dúvida sobre um produto? Chama no e-mail ou WhatsApp.",
   },
   {
     icon: Truck,
-    title: "Entrega pela loja parceira",
-    text: "Prazo, troca e garantia direto com quem vende.",
+    title: "Receba em casa",
+    text: "Prazo, troca e garantia conforme o anúncio.",
   },
 ];
 
@@ -88,9 +88,9 @@ const marquee = [
   "新学期",
   "Produtos selecionados",
   "文房具",
-  "#publi links de afiliado",
+  "Curadoria anime",
   "アニメ",
-  "Compra na loja parceira",
+  "Selecionado à mão",
   "学校",
 ];
 
@@ -147,7 +147,7 @@ function Index() {
               {[
                 ["5", "universos de anime"],
                 ["6", "produtos selecionados"],
-                ["#publi", "links de afiliado"],
+                ["100%", "curadoria anime"],
               ].map(([value, label]) => (
                 <div key={label}>
                   <dt className="font-display text-2xl text-ink">{value}</dt>
@@ -181,9 +181,9 @@ function Index() {
             <div className="absolute -bottom-5 right-2 flex rotate-3 items-center gap-2 rounded-lg border-2 border-ink bg-card px-3 py-2 shadow-manga-sm sm:-right-4">
               <Star className="size-5 fill-electric text-ink" />
               <p className="text-xs font-extrabold uppercase leading-tight text-ink">
-                Compra segura
+                Selecionado
                 <br />
-                no Mercado Livre
+                à mão
               </p>
             </div>
           </div>
@@ -355,8 +355,8 @@ function Index() {
               Monte seu kit <span className="text-electric">anime!</span>
             </h2>
             <p className="mt-4 text-lg text-ink-foreground/80">
-              Mochila, estojo e adesivos combinando para começar o ano com estilo. Compra de cada
-              item na loja parceira.
+              Mochila, estojo e adesivos combinando para começar o ano com estilo, item a item,
+              do seu jeito.
             </p>
             <Button
               variant="flame"

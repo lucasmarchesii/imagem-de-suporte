@@ -131,7 +131,7 @@ export const products: Product[] = [
     summary:
       "Mochila juvenil reforçada, preta com detalhes em laranja, para escola, faculdade ou passeio.",
     description:
-      "Para quem quer levar o Chapéu de Palha para a rotina: mochila escolar preta com visual de One Piece e detalhes em laranja, pensada para organizar o material do dia a dia com estilo. Confira medidas, compartimentos e avaliações na página do Mercado Livre antes de finalizar.",
+      "Para quem quer levar o Chapéu de Palha para a rotina: mochila escolar preta com visual de One Piece e detalhes em laranja, pensada para organizar o material do dia a dia com estilo. Confira medidas, compartimentos e avaliações antes de finalizar.",
     details: [
       "Visual One Piece em preto, fácil de combinar",
       "Modelo juvenil reforçado para uso diário",
@@ -182,7 +182,7 @@ export const products: Product[] = [
     summary:
       "Estojo box grande estilo 100 Pens, com espaço de sobra para lápis, canetas e marca-textos.",
     description:
-      "Para quem carrega a papelaria inteira: estojo box grande no estilo 100 Pens, com visual de One Piece e espaço para organizar lápis, canetas, marca-textos e acessórios sem esmagar nada. Confira capacidade, divisórias e medidas na página do Mercado Livre.",
+      "Para quem carrega a papelaria inteira: estojo box grande no estilo 100 Pens, com visual de One Piece e espaço para organizar lápis, canetas, marca-textos e acessórios sem esmagar nada. Confira capacidade, divisórias e medidas antes de finalizar.",
     details: [
       "Formato box grande, estilo 100 Pens",
       "Espaço para muita caneta e lápis de cor",
@@ -206,7 +206,7 @@ export const products: Product[] = [
     imageAlt: "Mochila escolar preta com estampa do Naruto Uzumaki (imagem ilustrativa)",
     summary: "Mochila preta do Naruto em poliéster resistente, com bolsos e fecho em zíper.",
     description:
-      "O caminho ninja na mochila: modelo preto com estampa do Naruto Uzumaki, em poliéster resistente e fecho em zíper, para escola e dia a dia. Confira capacidade, medidas (o anúncio indica cerca de 42 × 38 × 16 cm) e avaliações na página do Mercado Livre antes de comprar.",
+      "O caminho ninja na mochila: modelo preto com estampa do Naruto Uzumaki, em poliéster resistente e fecho em zíper, para escola e dia a dia. Confira capacidade, medidas (o anúncio indica cerca de 42 × 38 × 16 cm) e avaliações antes de finalizar.",
     details: [
       "Estampa do Naruto Uzumaki em preto",
       "Poliéster resistente com zíper",
@@ -256,7 +256,7 @@ export const products: Product[] = [
       "Camiseta oversized bege com estampa de personagens de Jujutsu Kaisen nas costas (imagem ilustrativa)",
     summary: "Camiseta oversized bege de algodão com estampa de Jujutsu Kaisen.",
     description:
-      "Fora da mochila, no look: camiseta oversized bege em malha de algodão com estampa de Jujutsu Kaisen, modelagem ampla e gola careca para o dia a dia. Confira a tabela de medidas (P ao GG), a estampa exata da variação escolhida e avaliações na página do Mercado Livre.",
+      "Fora da mochila, no look: camiseta oversized bege em malha de algodão com estampa de Jujutsu Kaisen, modelagem ampla e gola careca para o dia a dia. Confira a tabela de medidas (P ao GG), a estampa exata da variação escolhida e avaliações antes de finalizar.",
     details: [
       "Modelagem oversized, caimento amplo",
       "Malha de algodão com gola careca",

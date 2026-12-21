@@ -16,8 +16,8 @@ export function SiteFooter() {
         <div className="space-y-4">
           <Logo inverted />
           <p className="max-w-xs text-sm text-ink-foreground/70">
-            Vitrine de volta às aulas no modo anime: produtos selecionados à mão, com compra feita
-            na loja parceira. Estampas inspiradas na cultura dos animes.
+            Curadoria de volta às aulas no modo anime: mochilas, estojos, adesivos e vestuário
+            selecionados à mão. Estampas inspiradas na cultura dos animes.
           </p>
         </div>
 
@@ -87,10 +87,9 @@ export function SiteFooter() {
             Como funciona
           </h2>
           <p className="text-sm leading-relaxed text-ink-foreground/70">
-            #publi — A Sekai Paper participa de programas de afiliados. Ao comprar pelos links,
-            posso receber comissão sem custo adicional para você. Preços e disponibilidade podem
-            mudar na loja parceira. Os produtos são vendidos e entregues pela loja parceira; trocas
-            e garantia são com ela. Não são produtos oficiais nem licenciados das franquias citadas.
+            #publi — Comprando pelos nossos links, você apoia a Sekai Paper sem pagar nada a mais:
+            podemos receber comissão. Quem vende, entrega e cuida de troca e garantia é a loja do
+            anúncio.
           </p>
         </div>
       </div>
@@ -98,8 +97,8 @@ export function SiteFooter() {
         <div className="container-store flex flex-col gap-2 py-5 text-xs text-ink-foreground/55 md:flex-row md:items-center md:justify-between">
           <p>© 2026 Sekai Paper. Todos os direitos reservados.</p>
           <p className="max-w-2xl md:text-right">
-            Imagens ilustrativas; confira as fotos reais, preço e frete na página do produto na loja
-            parceira. As marcas citadas pertencem aos seus respectivos titulares.
+            Imagens ilustrativas; confira as fotos reais e o valor final antes de finalizar.
+            Produtos não oficiais nem licenciados; as marcas citadas pertencem aos seus titulares.
           </p>
         </div>
       </div>

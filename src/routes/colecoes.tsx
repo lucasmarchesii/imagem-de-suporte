@@ -11,7 +11,7 @@ export const Route = createFileRoute("/colecoes")({
       {
         name: "description",
         content:
-          "Produtos selecionados de One Piece, Naruto, Dragon Ball, Jujutsu Kaisen e Studio Ghibli, com compra na loja parceira.",
+          "Achados de One Piece, Naruto, Dragon Ball, Jujutsu Kaisen e Studio Ghibli para montar seu material escolar.",
       },
       { property: "og:title", content: "Coleções de anime — Sekai Paper" },
       {
@@ -32,7 +32,7 @@ function CollectionsPage() {
         eyebrow="Coleções de anime"
         kana="アニメ"
         title="Escolha o seu universo"
-        description="Produtos de vendedores parceiros inspirados nos animes favoritos da galera. Não são produtos oficiais nem licenciados."
+        description="Achados inspirados nos animes favoritos da galera, selecionados à mão. Não são produtos oficiais nem licenciados."
       />
       <div className="container-store grid gap-6 py-12 sm:grid-cols-2 lg:grid-cols-3">
         {collections.map((collection) => {

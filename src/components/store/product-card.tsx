@@ -46,7 +46,6 @@ export function ProductCard({ product }: { product: Product }) {
         </h3>
         <div className="mt-auto pt-2">
           <span className="text-xl font-extrabold text-ink">{formatBRL(product.price)}</span>
-          <p className="text-xs text-muted-foreground">preço na loja parceira, pode variar</p>
         </div>
         <Button variant="manga" className="mt-3 w-full" asChild>
           <a href={product.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer">

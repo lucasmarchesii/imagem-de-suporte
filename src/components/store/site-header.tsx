@@ -41,8 +41,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b-2 border-ink bg-background/95 backdrop-blur-md">
       <div className="bg-ink text-ink-foreground">
         <p className="container-store py-1.5 text-center text-xs font-semibold tracking-wide">
-          #publi <span className="text-electric">·</span> links de afiliado: posso ganhar comissão,
-          sem custo extra para você
+          #publi <span className="text-electric">·</span> comprando pelos nossos links, você apoia
+          a Sekai Paper sem pagar nada a mais
         </p>
       </div>
       <div className="container-store flex h-16 items-center gap-3">

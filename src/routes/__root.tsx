@@ -85,13 +85,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Vitrine de volta às aulas anime: mochilas, estojos, adesivos e vestuário selecionados, com compra na loja parceira (#publi).",
+          "Curadoria de volta às aulas anime: mochilas, estojos, adesivos e vestuário selecionados à mão.",
       },
       { name: "author", content: "Sekai Paper" },
       { property: "og:title", content: "Sekai Paper — Papelaria geek de volta às aulas" },
       {
         property: "og:description",
-        content: "Produtos anime selecionados, vendidos pela loja parceira.",
+        content: "Produtos anime selecionados à mão para a volta às aulas.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

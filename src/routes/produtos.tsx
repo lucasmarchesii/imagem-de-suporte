@@ -75,7 +75,7 @@ export const Route = createFileRoute("/produtos")({
       {
         name: "description",
         content:
-          "Vitrine de volta às aulas anime: filtre por categoria, anime e faixa de preço. Compra na loja parceira, links de afiliado (#publi).",
+          "Curadoria de volta às aulas anime: filtre por categoria, anime e faixa de preço.",
       },
       { property: "og:title", content: "Todos os produtos — Sekai Paper" },
       {
@@ -240,7 +240,7 @@ function CatalogPage() {
         eyebrow="Catálogo"
         kana="商品"
         title="Todos os produtos"
-        description="Filtre por categoria, anime ou faixa de preço. A compra é feita na loja parceira (#publi)."
+        description="Filtre por categoria, anime ou faixa de preço e monte seu kit."
       />
       <div className="container-store grid gap-8 py-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
         <aside className="hidden lg:block" aria-label="Filtros">
