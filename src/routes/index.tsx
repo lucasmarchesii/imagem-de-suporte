@@ -1,23 +1,326 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, BadgeCheck, CreditCard, Headset, ShieldCheck, Sparkles, Star, Truck, Zap } from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import heroImage from "@/assets/hero.jpg.asset.json";
+import kitBanner from "@/assets/kit-banner.jpg.asset.json";
+import { ProductCard, ProductGridSkeleton } from "@/components/store/product-card";
+import { SectionHeading } from "@/components/store/section-heading";
+import { Button } from "@/components/ui/button";
+import { categories, collections } from "@/data/catalog";
+import { productsQuery } from "@/lib/catalog";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Sekai Paper — Volta às aulas no modo anime" },
+      {
+        name: "description",
+        content:
+          "Cadernos, mochilas, estojos, garrafas e kits escolares com estampas inspiradas nos seus animes favoritos. Frete para todo o Brasil e até 6x sem juros.",
+      },
+      { property: "og:title", content: "Sekai Paper — Volta às aulas no modo anime" },
+      {
+        property: "og:description",
+        content: "Material escolar com estampas inspiradas em animes para começar o ano letivo um nível acima.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery),
   component: Index,
+  pendingComponent: () => (
+    <div className="container-store py-16">
+      <ProductGridSkeleton count={4} />
+    </div>
+  ),
+  errorComponent: () => (
+    <div className="container-store py-24 text-center">
+      <p className="text-lg font-bold text-ink">Não foi possível carregar a vitrine.</p>
+      <p className="mt-2 text-muted-foreground">Atualize a página para tentar de novo.</p>
+    </div>
+  ),
+  notFoundComponent: () => <div className="container-store py-24 text-center">Página não encontrada.</div>,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+const benefits = [
+  { icon: ShieldCheck, title: "Compra segura", text: "Seus dados protegidos do carrinho à entrega." },
+  { icon: CreditCard, title: "Pagamento facilitado", text: "Pix com 5% off ou até 6x sem juros no cartão." },
+  { icon: BadgeCheck, title: "Produtos selecionados", text: "Materiais testados para aguentar o ano inteiro." },
+  { icon: Headset, title: "Atendimento personalizado", text: "Fale com gente que também é fã de anime." },
+  { icon: Truck, title: "Envio para todo o Brasil", text: "Frete grátis em compras acima de R$ 199." },
+];
+
+const marquee = ["Volta às aulas 2027", "新学期", "Estampas originais", "文房具", "Frete para todo o Brasil", "アニメ", "Até 6x sem juros", "学校"];
+
 function Index() {
+  const { data: products } = useSuspenseQuery(productsQuery);
+  const bestSellers = products.filter((product) => product.bestSeller).slice(0, 4);
+  const featured = products.filter((product) => product.featured && !product.bestSeller).slice(0, 4);
+  const showcase = [...bestSellers, ...featured].slice(0, 8);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      {/* Hero */}
+      <section className="relative overflow-hidden border-b-2 border-ink">
+        <div className="halftone-fade pointer-events-none absolute inset-0 text-primary/25" aria-hidden="true" />
+        <span
+          className="pointer-events-none absolute left-2 top-10 hidden font-display text-7xl leading-none text-primary/10 [writing-mode:vertical-rl] xl:block"
+          aria-hidden="true"
+        >
+          文房具
+        </span>
+        <div className="container-store relative grid items-center gap-10 py-12 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
+          <div>
+            <p className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-card px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-ink shadow-manga-sm">
+              <Zap className="size-3.5 fill-flame text-flame" />
+              Coleção volta às aulas 2027
+            </p>
+            <h1 className="mt-6 font-display text-[2.6rem] uppercase text-ink sm:text-6xl xl:text-7xl">
+              Volta às aulas no{" "}
+              <span className="relative inline-block text-primary">
+                modo anime!
+                <span className="absolute -bottom-1 left-0 h-2 w-full -skew-x-12 bg-flame" aria-hidden="true" />
+              </span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg text-muted-foreground">
+              Seu ano letivo merece um nível acima. Encontre materiais escolares com estampas dos seus
+              universos favoritos.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button variant="manga" size="xl" asChild>
+                <Link to="/produtos">
+                  Explorar produtos
+                  <ArrowRight />
+                </Link>
+              </Button>
+              <Button variant="ink" size="xl" asChild>
+                <Link to="/colecoes">Ver coleções</Link>
+              </Button>
+            </div>
+            <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t-2 border-dashed border-border pt-6">
+              {[
+                ["7", "universos de anime"],
+                ["6x", "sem juros"],
+                ["5%", "off no Pix"],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <dt className="font-display text-2xl text-ink">{value}</dt>
+                  <dd className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-xl">
+            <div className="speedlines pointer-events-none absolute -inset-10 text-primary/30" aria-hidden="true" />
+            <div className="relative rotate-2 overflow-hidden rounded-2xl border-2 border-ink shadow-manga">
+              <img
+                src={heroImage.url}
+                alt="Mochila, cadernos, estojo, garrafa e canetas com estampas em estilo mangá"
+                width={1400}
+                height={1050}
+                fetchPriority="high"
+                className="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+            <div className="absolute -left-3 -top-4 -rotate-6 rounded-lg border-2 border-ink bg-flame px-3 py-2 text-flame-foreground shadow-manga-sm sm:-left-6">
+              <p className="font-display text-lg leading-none">NOVO!</p>
+              <p className="text-[0.65rem] font-bold uppercase tracking-wider">coleção 2027</p>
+            </div>
+            <div className="absolute -bottom-5 right-2 flex rotate-3 items-center gap-2 rounded-lg border-2 border-ink bg-card px-3 py-2 shadow-manga-sm sm:-right-4">
+              <Star className="size-5 fill-electric text-ink" />
+              <p className="text-xs font-extrabold uppercase leading-tight text-ink">
+                Frete grátis
+                <br />
+                acima de R$ 199
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Faixa */}
+      <div className="overflow-hidden border-b-2 border-ink bg-primary py-3 text-primary-foreground" aria-hidden="true">
+        <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-sm uppercase">
+          {[...marquee, ...marquee, ...marquee, ...marquee].map((item, index) => (
+            <span key={index} className="flex items-center gap-10">
+              {item}
+              <Sparkles className="size-4" />
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Categorias */}
+      <section className="container-store py-16 sm:py-20">
+        <SectionHeading
+          eyebrow="Categorias"
+          kana="カテゴリー"
+          title="Monte seu arsenal escolar"
+          description="Do caderno à mochila, tudo com a cara do seu anime favorito."
+        />
+        <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3">
+          {categories.map((category) => (
+            <Link
+              key={category.id}
+              to="/produtos"
+              search={{ categoria: category.id }}
+              className="group relative flex flex-col overflow-hidden rounded-xl border-2 border-ink bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-manga"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
+                <img
+                  src={category.image}
+                  alt=""
+                  width={600}
+                  height={450}
+                  loading="lazy"
+                  className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute right-3 top-3 rounded-md bg-ink px-2 py-1 text-xs font-bold text-ink-foreground" aria-hidden="true">
+                  {category.kana}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col gap-3 border-t-2 border-ink p-4 sm:flex-row sm:items-center sm:justify-between">
+                <h3 className="font-display text-sm uppercase text-ink sm:text-base">{category.name}</h3>
+                <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-primary">
+                  Ver produtos
+                  <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Mais vendidos */}
+      <section className="border-y-2 border-ink bg-secondary/60">
+        <div className="container-store py-16 sm:py-20">
+          <SectionHeading
+            eyebrow="Mais vendidos"
+            kana="ベストセラー"
+            title="Os favoritos da galera"
+            description="Os itens que mais saem das prateleiras nesta volta às aulas."
+            action={
+              <Button variant="ink" asChild>
+                <Link to="/produtos" search={{ maisVendidos: true }}>
+                  Ver todos
+                  <ArrowRight />
+                </Link>
+              </Button>
+            }
+          />
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {showcase.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Coleções */}
+      <section className="relative overflow-hidden bg-ink text-ink-foreground">
+        <div className="halftone-fade pointer-events-none absolute inset-0 text-primary/50" aria-hidden="true" />
+        <div className="container-store relative py-16 sm:py-20">
+          <SectionHeading
+            inverted
+            eyebrow="Coleções por universo"
+            kana="コレクション"
+            title="Escolha o seu universo"
+            description="Estampas originais inspiradas nos animes que marcaram gerações. Não são produtos oficiais nem licenciados."
+          />
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {collections.map((collection, index) => (
+              <Link
+                key={collection.id}
+                to="/produtos"
+                search={{ anime: collection.id }}
+                className={`group relative overflow-hidden rounded-xl border-2 border-ink-foreground/20 transition-all duration-300 hover:-translate-y-1 hover:border-electric ${index === 0 ? "col-span-2 md:row-span-2" : ""}`}
+              >
+                <img
+                  src={collection.image}
+                  alt=""
+                  width={800}
+                  height={1000}
+                  loading="lazy"
+                  className={`size-full object-cover transition-transform duration-500 group-hover:scale-105 ${index === 0 ? "aspect-[4/3] md:aspect-auto" : "aspect-[4/5]"}`}
+                />
+                <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/30 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-4">
+                  <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-electric">
+                    {collection.theme}
+                  </p>
+                  <h3 className={`mt-1 font-display uppercase text-ink-foreground ${index === 0 ? "text-2xl sm:text-3xl" : "text-base sm:text-lg"}`}>
+                    {collection.name}
+                  </h3>
+                </div>
+              </Link>
+            ))}
+            <Link
+              to="/colecoes"
+              className="group flex aspect-[4/5] flex-col justify-between rounded-xl border-2 border-dashed border-ink-foreground/30 p-4 transition-colors hover:border-electric"
+            >
+              <span className="font-display text-4xl text-ink-foreground/20" aria-hidden="true">
+                全部
+              </span>
+              <span className="inline-flex items-center gap-2 text-sm font-extrabold uppercase tracking-wider text-electric">
+                Todas as coleções
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Banner kit */}
+      <section className="container-store py-16 sm:py-20">
+        <div className="relative overflow-hidden rounded-2xl border-2 border-ink bg-ink shadow-manga">
+          <img
+            src={kitBanner.url}
+            alt=""
+            width={1400}
+            height={788}
+            loading="lazy"
+            className="absolute inset-0 size-full object-cover opacity-70"
+          />
+          <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-transparent" />
+          <div className="relative max-w-xl px-6 py-14 sm:px-12 sm:py-20">
+            <p className="inline-block -rotate-2 rounded-md bg-flame px-3 py-1 text-xs font-extrabold uppercase tracking-[0.2em] text-flame-foreground">
+              10% off com 3 itens ou mais
+            </p>
+            <h2 className="mt-5 font-display text-3xl uppercase text-ink-foreground sm:text-5xl">
+              Monte seu kit e <span className="text-electric">economize!</span>
+            </h2>
+            <p className="mt-4 text-lg text-ink-foreground/80">
+              Tudo o que você precisa para começar o ano com estilo.
+            </p>
+            <Button variant="flame" size="xl" asChild className="mt-8 border-ink-foreground shadow-none hover:shadow-none">
+              <Link to="/monte-seu-kit">
+                Montar meu kit
+                <ArrowRight />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Benefícios */}
+      <section className="border-t-2 border-ink bg-card">
+        <div className="container-store grid gap-6 py-12 sm:grid-cols-2 lg:grid-cols-5">
+          {benefits.map(({ icon: Icon, title, text }) => (
+            <div key={title} className="flex gap-3 lg:flex-col">
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-lg border-2 border-ink bg-accent text-primary shadow-manga-sm">
+                <Icon className="size-5" />
+              </span>
+              <div>
+                <h3 className="font-extrabold text-ink">{title}</h3>
+                <p className="mt-1 text-sm text-muted-foreground">{text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </>
   );
 }
