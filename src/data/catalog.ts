@@ -3,7 +3,7 @@
  * Os produtos são vendidos e entregues pela loja parceira;
  * os links abaixo já levam o rastreio de afiliado. Preços são os vistos na
  * loja parceira e podem variar — a página do produto é a referência final.
- * As imagens são ilustrativas do tema/produto; confira as fotos reais no anúncio.
+ * Fotos do produto anunciado com ajuste leve de imagem; alguns itens seguem ilustrativos e estão marcados no texto alternativo. Confira cor, medidas e detalhes no anúncio.
  */
 
 export type CategoryId =
@@ -169,7 +169,7 @@ export const products: Product[] = [
     collection: "one-piece",
     price: 12290,
     image: "/produtos/mochila-one-piece-luffy.webp",
-    imageAlt: "Mochila escolar preta com estampa do Luffy, de One Piece (imagem ilustrativa)",
+    imageAlt: "Foto real da mochila escolar preta One Piece com LUFFY em laranja e logo no bolso frontal",
     summary:
       "Mochila juvenil reforçada, preta com detalhes em laranja, para escola, faculdade ou passeio.",
     description:
@@ -266,7 +266,7 @@ export const products: Product[] = [
     price: 7890,
     image: "/produtos/estojo-dragon-ball.webp",
     imageAlt:
-      "Estojo box preto e verde com ilustração do Goku, de Dragon Ball Z (imagem ilustrativa)",
+      "Foto real do estojo box preto e verde com Goku de perfil, de Dragon Ball Z",
     summary: "Estojo box do Goku em poliéster, com zíper e elásticos organizadores.",
     description:
       "Energia de guerreiro para organizar a carteira: estojo box com o Goku em verde sobre preto, confeccionado em poliéster com fechamento em zíper e elásticos internos para manter tudo no lugar. Confira medidas e o que acompanha (lápis e canetas normalmente não inclusos) no anúncio.",
@@ -290,7 +290,7 @@ export const products: Product[] = [
     price: 5432,
     image: "/produtos/camiseta-jujutsu.webp",
     imageAlt:
-      "Camiseta oversized bege com estampa de personagens de Jujutsu Kaisen nas costas (imagem ilustrativa)",
+      "Foto real das costas da camiseta oversized bege com estampa preta de Jujutsu Kaisen",
     summary: "Camiseta oversized bege de algodão com estampa de Jujutsu Kaisen.",
     description:
       "Fora da mochila, no look: camiseta oversized bege em malha de algodão com estampa de Jujutsu Kaisen, modelagem ampla e gola careca para o dia a dia. Confira a tabela de medidas (P ao GG), a estampa exata da variação escolhida e avaliações antes de finalizar.",
@@ -314,7 +314,7 @@ export const products: Product[] = [
     price: 18890,
     image: "/produtos/kit-rodinha-naruto.webp",
     imageAlt:
-      "Kit preto e laranja com mochila de rodinha, lancheira e estojo em tema ninja (imagem ilustrativa)",
+      "Foto real do kit preto e laranja com mochila de rodinha, lancheira e estojo do Naruto",
     summary: "Kit completo de rodinha com lancheira e estojo combinando, para a criançada ninja.",
     description:
       "O kit que resolve a lista de uma vez: mochila de rodinha em preto e laranja com clima de Naruto, acompanhada de lancheira e estojo no mesmo tema. Rodinha poupa as costas nos dias de material pesado. Confira medidas, itens inclusos, variações e avaliações antes de finalizar.",
@@ -339,8 +339,8 @@ export const products: Product[] = [
     oldPrice: 16500,
     image: "/produtos/mochila-rodinha-pikachu.webp",
     imageAlt:
-      "Mochila de rodinha amarela com orelhas e raios, inspirada no Pikachu (imagem ilustrativa)",
-    summary: "Mochila de rodinha amarela do Pikachu, impossível de perder de vista na escola.",
+      "Foto real da mochila de rodinha com colagem colorida de Pokémon e Pikachu no centro",
+    summary: "Mochila de rodinha com colagem colorida de Pokémon e Pikachu no centro, impossível de perder de vista.",
     description:
       "Amarelo elétrico, orelhas no topo e raios por todo lado: a mochila de rodinha inspirada no Pikachu é daquelas que a criança escolhe sozinha e não quer largar. Confira medidas, compartimentos, variações e avaliações antes de finalizar.",
     details: [
@@ -363,7 +363,7 @@ export const products: Product[] = [
     price: 11990,
     image: "/produtos/kit-cadernos-naruto.webp",
     imageAlt:
-      "Pilha de quatro cadernos grandes laranja e preto com símbolo ninja em espiral (imagem ilustrativa)",
+      "Foto real das quatro capas dos cadernos brochurão Naruto Animativa",
     summary: "Kit com 4 cadernos brochurão do Naruto para cobrir as matérias do ano.",
     description:
       "Quatro cadernos grandes de uma vez, em laranja e preto com o clima ninja de Naruto: o tipo de kit que evita a correria de comprar caderno picado em janeiro. Confira número de folhas, pautado, capas da variação e avaliações antes de finalizar.",
@@ -388,7 +388,7 @@ export const products: Product[] = [
     oldPrice: 11990,
     image: "/produtos/lancheira-naruto-akatsuki.webp",
     imageAlt:
-      "Lancheira térmica preta com nuvens vermelhas no estilo Akatsuki (imagem ilustrativa)",
+      "Foto real das costas da lancheira térmica Naruto Akatsuki, preta com alças vermelhas",
     summary: "Lancheira térmica preta com as nuvens vermelhas da Akatsuki.",
     description:
       "O lanche também entra no clima: lancheira térmica preta com as nuvens vermelhas da Akatsuki, para combinar com a mochila Naruto ou roubar a cena sozinha. Confira medidas, capacidade, revestimento interno e avaliações antes de finalizar.",
@@ -413,7 +413,7 @@ export const products: Product[] = [
     oldPrice: 18000,
     image: "/produtos/kit-cadernos-one-piece.webp",
     imageAlt:
-      "Cinco cadernos de espiral abertos em leque com navio pirata, ondas e chapéu de palha (imagem ilustrativa)",
+      "Foto real das capas dos cadernos brochura One Piece da linha do kit",
     summary: "Kit com 5 cadernos brochura de One Piece, um para cada frente da tripulação.",
     description:
       "Cinco cadernos com o espírito pirata de One Piece para organizar as matérias sem misturar tudo no mesmo lugar. Kit assim costuma sair bem mais em conta que caderno avulso. Confira folhas, capas, pautado e avaliações antes de finalizar.",
@@ -437,8 +437,8 @@ export const products: Product[] = [
     price: 6260,
     image: "/produtos/caderno-demon-slayer.webp",
     imageAlt:
-      "Caderno universitário de espiral com xadrez verde e preto, ondas e espada (imagem ilustrativa)",
-    summary: "Caderno universitário de 10 matérias com xadrez verde e ondas de Demon Slayer.",
+      "Foto real de uma capa do caderno universitário Demon Slayer Tilibra de 10 matérias",
+    summary: "Caderno universitário Tilibra de 10 matérias com os personagens de Demon Slayer na capa.",
     description:
       "O caderno sério da vitrine: universitário de 10 matérias com o xadrez verde e as ondas que remetem a Demon Slayer, para quem leva a escola (ou a faculdade) no modo caçador. Confira folhas, divisórias, capa da variação e avaliações antes de finalizar.",
     details: [
@@ -509,7 +509,7 @@ export const products: Product[] = [
     price: 2450,
     image: "/produtos/sketchbook-naruto.webp",
     imageAlt:
-      "Sketchbook preto e laranja com símbolo ninja em espiral e folhas ao vento (imagem ilustrativa)",
+      "Foto real do sketchbook Naruto de capa bege com elástico preto",
     summary: "Sketchbook compacto no clima Naruto para desenho, treino e anotações rápidas.",
     description:
       "Para rabiscar personagem, treinar traço ou guardar ideias no caminho: sketchbook em preto e laranja com o clima ninja de Naruto, em tamanho prático para levar na mochila. Confira tipo de folha, gramatura, quantidade de páginas e avaliações antes de finalizar.",

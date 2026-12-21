@@ -50,7 +50,7 @@ const pages: Record<string, InfoPage> = {
         </p>
         <p>
           Não produzimos nem vendemos diretamente: nosso trabalho é a curadoria. As imagens são
-          ilustrativas; confira sempre as fotos reais antes de finalizar.
+          do produto anunciado, com ajuste leve de imagem; itens ilustrativos podem variar. Confira sempre cor, medidas e detalhes antes de finalizar.
         </p>
         <h2>Contato</h2>
         {contact}
@@ -126,7 +126,7 @@ const pages: Record<string, InfoPage> = {
           <li>
             Preços, disponibilidade, frete e condições podem mudar sem aviso prévio.
           </li>
-          <li>Imagens são ilustrativas; confira fotos, medidas e descrição reais no anúncio.</li>
+          <li>Fotos são do produto anunciado, com ajuste leve de imagem; itens ilustrativos podem variar. Confira cor, medidas e descrição no anúncio.</li>
           <li>
             Não são produtos oficiais nem licenciados das franquias citadas; as marcas pertencem aos
             seus titulares.

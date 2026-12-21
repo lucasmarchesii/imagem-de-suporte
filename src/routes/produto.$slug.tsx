@@ -221,8 +221,8 @@ function ProductPage() {
               ))}
             </ul>
             <p className="mt-5 text-xs text-muted-foreground">
-              Imagem ilustrativa. Não é um produto oficial nem licenciado da franquia citada;
-              confira as fotos reais e todos os detalhes antes de finalizar.
+              Foto do produto anunciado, com ajuste leve de imagem; itens ilustrativos podem variar. Não é um produto oficial nem licenciado da franquia citada;
+              confira cor, medidas e todos os detalhes antes de finalizar.
             </p>
           </div>
         </div>

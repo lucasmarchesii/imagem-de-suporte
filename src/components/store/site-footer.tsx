@@ -97,7 +97,7 @@ export function SiteFooter() {
         <div className="container-store flex flex-col gap-2 py-5 text-xs text-ink-foreground/55 md:flex-row md:items-center md:justify-between">
           <p>© 2026 Sekai Paper. Todos os direitos reservados.</p>
           <p className="max-w-2xl md:text-right">
-            Imagens ilustrativas; confira as fotos reais e o valor final antes de finalizar.
+            Fotos do produto anunciado, com ajuste leve de imagem; itens ilustrativos podem variar. Confira cor, medidas e valor final antes de finalizar.
             Produtos não oficiais nem licenciados; as marcas citadas pertencem aos seus titulares.
           </p>
         </div>
