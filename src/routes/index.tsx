@@ -84,7 +84,7 @@ const benefits = [
 ];
 
 const marquee = [
-  "Volta às aulas 2027",
+  "Achados anime",
   "新学期",
   "Produtos selecionados",
   "文房具",
@@ -116,7 +116,7 @@ function Index() {
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border-2 border-ink bg-card px-3 py-1 text-xs font-extrabold uppercase tracking-[0.18em] text-ink shadow-manga-sm">
               <Zap className="size-3.5 fill-flame text-flame" />
-              Coleção volta às aulas 2027
+              Nova seleção volta às aulas
             </p>
             <h1 className="mt-6 font-display text-[2.6rem] uppercase text-ink sm:text-6xl xl:text-7xl">
               Volta às aulas no{" "}
@@ -176,7 +176,7 @@ function Index() {
             </div>
             <div className="absolute -left-3 -top-4 -rotate-6 rounded-lg border-2 border-ink bg-flame px-3 py-2 text-flame-foreground shadow-manga-sm sm:-left-6">
               <p className="font-display text-lg leading-none">NOVO!</p>
-              <p className="text-[0.65rem] font-bold uppercase tracking-wider">coleção 2027</p>
+              <p className="text-[0.65rem] font-bold uppercase tracking-wider">17 achados anime</p>
             </div>
             <div className="absolute -bottom-5 right-2 flex rotate-3 items-center gap-2 rounded-lg border-2 border-ink bg-card px-3 py-2 shadow-manga-sm sm:-right-4">
               <Star className="size-5 fill-electric text-ink" />
