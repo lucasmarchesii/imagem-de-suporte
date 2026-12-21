@@ -14,8 +14,6 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteFooter } from "@/components/store/site-footer";
 import { SiteHeader } from "@/components/store/site-header";
-import { Toaster } from "@/components/ui/sonner";
-import { CartProvider } from "@/context/cart";
 
 function NotFoundComponent() {
   return (
@@ -23,9 +21,7 @@ function NotFoundComponent() {
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Esta página não existe ou foi movida.
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">Esta página não existe ou foi movida.</p>
         <div className="mt-6">
           <Link
             to="/"
@@ -86,10 +82,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Sekai Paper — Papelaria geek de volta às aulas" },
-      { name: "description", content: "Material escolar com estampas inspiradas em animes: cadernos, mochilas, estojos, garrafas e kits." },
+      {
+        name: "description",
+        content:
+          "Vitrine de volta às aulas anime: mochilas, estojos, adesivos e vestuário selecionados, com compra na loja parceira (#publi).",
+      },
       { name: "author", content: "Sekai Paper" },
       { property: "og:title", content: "Sekai Paper — Papelaria geek de volta às aulas" },
-      { property: "og:description", content: "Material escolar com estampas inspiradas em animes: cadernos, mochilas, estojos, garrafas e kits." },
+      {
+        property: "og:description",
+        content: "Produtos anime selecionados, vendidos pela loja parceira.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -133,16 +136,13 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <CartProvider>
-        <div className="flex min-h-screen flex-col">
-          <SiteHeader />
-          <main className="flex-1">
-            <Outlet />
-          </main>
-          <SiteFooter />
-        </div>
-        <Toaster position="top-center" richColors />
-      </CartProvider>
+      <div className="flex min-h-screen flex-col">
+        <SiteHeader />
+        <main className="flex-1">
+          <Outlet />
+        </main>
+        <SiteFooter />
+      </div>
     </QueryClientProvider>
   );
 }

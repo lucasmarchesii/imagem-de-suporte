@@ -29,7 +29,10 @@ export function SectionHeading({
           <span className="inline-block h-0.5 w-8 bg-flame" aria-hidden="true" />
           {eyebrow}
           {kana ? (
-            <span className={inverted ? "text-ink-foreground/40" : "text-muted-foreground"} aria-hidden="true">
+            <span
+              className={inverted ? "text-ink-foreground/40" : "text-muted-foreground"}
+              aria-hidden="true"
+            >
               {kana}
             </span>
           ) : null}
@@ -43,7 +46,12 @@ export function SectionHeading({
           {title}
         </h2>
         {description ? (
-          <p className={cn("mt-3 text-base", inverted ? "text-ink-foreground/70" : "text-muted-foreground")}>
+          <p
+            className={cn(
+              "mt-3 text-base",
+              inverted ? "text-ink-foreground/70" : "text-muted-foreground",
+            )}
+          >
             {description}
           </p>
         ) : null}

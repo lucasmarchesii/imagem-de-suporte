@@ -1,39 +1,22 @@
 import { Link } from "@tanstack/react-router";
-import { ShoppingBag } from "lucide-react";
-import { toast } from "sonner";
+import { ExternalLink } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { useCart } from "@/context/cart";
 import { collectionName, type Product } from "@/data/catalog";
-import { installmentsFor } from "@/lib/cart-math";
 import { formatBRL } from "@/lib/format";
 
 export function ProductBadges({ product }: { product: Product }) {
-  const off = product.compareAt ? Math.round((1 - product.price / product.compareAt) * 100) : 0;
+  if (!product.bestSeller && !product.featured) return null;
   return (
     <div className="pointer-events-none absolute left-3 top-3 z-10 flex flex-col items-start gap-1.5">
-      {product.bestSeller ? (
-        <span className="rounded-md border-2 border-ink bg-flame px-2 py-0.5 text-[0.65rem] font-extrabold uppercase tracking-wider text-flame-foreground">
-          Mais vendido
-        </span>
-      ) : product.featured ? (
-        <span className="rounded-md border-2 border-ink bg-electric px-2 py-0.5 text-[0.65rem] font-extrabold uppercase tracking-wider text-electric-foreground">
-          Destaque
-        </span>
-      ) : null}
-      {off > 0 ? (
-        <span className="rounded-md border-2 border-ink bg-card px-2 py-0.5 text-[0.65rem] font-extrabold uppercase tracking-wider text-ink">
-          -{off}%
-        </span>
-      ) : null}
+      <span className="rounded-md border-2 border-ink bg-flame px-2 py-0.5 text-[0.65rem] font-extrabold uppercase tracking-wider text-flame-foreground">
+        {product.bestSeller ? "Favorito" : "Destaque"}
+      </span>
     </div>
   );
 }
 
 export function ProductCard({ product }: { product: Product }) {
-  const { addItem } = useCart();
-  const parcel = installmentsFor(product.price);
-
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-xl border-2 border-ink bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-manga">
       <ProductBadges product={product} />
@@ -45,7 +28,7 @@ export function ProductCard({ product }: { product: Product }) {
       >
         <img
           src={product.image}
-          alt={product.name}
+          alt={product.imageAlt}
           width={600}
           height={600}
           loading="lazy"
@@ -54,7 +37,7 @@ export function ProductCard({ product }: { product: Product }) {
       </Link>
       <div className="flex flex-1 flex-col gap-2 border-t-2 border-ink p-4">
         <p className="text-[0.7rem] font-bold uppercase tracking-[0.18em] text-primary">
-          Inspirado em {collectionName(product.collection)}
+          {collectionName(product.collection)}
         </p>
         <h3 className="text-base font-bold leading-snug text-ink">
           <Link to="/produto/$slug" params={{ slug: product.slug }} className="hover:text-primary">
@@ -62,30 +45,14 @@ export function ProductCard({ product }: { product: Product }) {
           </Link>
         </h3>
         <div className="mt-auto pt-2">
-          <div className="flex flex-wrap items-baseline gap-x-2">
-            <span className="text-xl font-extrabold text-ink">{formatBRL(product.price)}</span>
-            {product.compareAt ? (
-              <span className="text-sm text-muted-foreground line-through">
-                {formatBRL(product.compareAt)}
-              </span>
-            ) : null}
-          </div>
-          <p className="text-xs text-muted-foreground">
-            {parcel.count > 1
-              ? `ou ${parcel.count}x de ${formatBRL(parcel.value)} sem juros`
-              : "à vista no cartão ou Pix"}
-          </p>
+          <span className="text-xl font-extrabold text-ink">{formatBRL(product.price)}</span>
+          <p className="text-xs text-muted-foreground">preço na loja parceira, pode variar</p>
         </div>
-        <Button
-          variant="manga"
-          className="mt-3 w-full"
-          onClick={() => {
-            addItem(product.id, product.variant?.options[0] ?? null);
-            toast.success("Adicionado ao carrinho", { description: product.name });
-          }}
-        >
-          <ShoppingBag />
-          Adicionar ao carrinho
+        <Button variant="manga" className="mt-3 w-full" asChild>
+          <a href={product.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer">
+            <ExternalLink />
+            Comprar no {product.storeName}
+          </a>
         </Button>
       </div>
     </article>
@@ -94,7 +61,10 @@ export function ProductCard({ product }: { product: Product }) {
 
 export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true">
+    <div
+      className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      aria-busy="true"
+    >
       {Array.from({ length: count }, (_, index) => (
         <div key={index} className="overflow-hidden rounded-xl border-2 border-border bg-card">
           <div className="aspect-square animate-pulse bg-secondary" />

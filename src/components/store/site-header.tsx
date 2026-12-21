@@ -1,25 +1,30 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { Logo } from "@/components/store/logo";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { useCart } from "@/context/cart";
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 const navLinkClass =
   "rounded-md px-2.5 py-2 text-sm font-bold text-ink transition-colors hover:bg-accent hover:text-primary data-[status=active]:text-primary";
 
 const categoryLinks = [
-  { label: "Cadernos", categoria: "cadernos" },
   { label: "Mochilas", categoria: "mochilas" },
   { label: "Estojos", categoria: "estojos" },
   { label: "Acessórios", categoria: "acessorios" },
+  { label: "Vestuário", categoria: "vestuario" },
 ] as const;
 
 export function SiteHeader() {
-  const { totals } = useCart();
   const navigate = useNavigate();
   const [searchOpen, setSearchOpen] = useState(false);
   const [term, setTerm] = useState("");
@@ -36,8 +41,8 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b-2 border-ink bg-background/95 backdrop-blur-md">
       <div className="bg-ink text-ink-foreground">
         <p className="container-store py-1.5 text-center text-xs font-semibold tracking-wide">
-          Frete grátis acima de R$ 199 <span className="text-electric">·</span> até 6x sem juros{" "}
-          <span className="text-electric">·</span> 5% de desconto no Pix
+          #publi <span className="text-electric">·</span> links de afiliado: posso ganhar comissão,
+          sem custo extra para você
         </p>
       </div>
       <div className="container-store flex h-16 items-center gap-3">
@@ -60,13 +65,22 @@ export function SiteHeader() {
                 </Link>
               </SheetClose>
               <SheetClose asChild>
-                <Link to="/produtos" className={navLinkClass} activeOptions={{ exact: true, includeSearch: true }}>
+                <Link
+                  to="/produtos"
+                  className={navLinkClass}
+                  activeOptions={{ exact: true, includeSearch: true }}
+                >
                   Todos os produtos
                 </Link>
               </SheetClose>
               {categoryLinks.map((item) => (
                 <SheetClose asChild key={item.categoria}>
-                  <Link to="/produtos" search={{ categoria: item.categoria }} className={navLinkClass} activeOptions={{ includeSearch: true }}>
+                  <Link
+                    to="/produtos"
+                    search={{ categoria: item.categoria }}
+                    className={navLinkClass}
+                    activeOptions={{ includeSearch: true }}
+                  >
                     {item.label}
                   </Link>
                 </SheetClose>
@@ -74,16 +88,6 @@ export function SiteHeader() {
               <SheetClose asChild>
                 <Link to="/colecoes" className={navLinkClass}>
                   Coleções de Anime
-                </Link>
-              </SheetClose>
-              <SheetClose asChild>
-                <Link to="/monte-seu-kit" className={navLinkClass}>
-                  Monte seu kit
-                </Link>
-              </SheetClose>
-              <SheetClose asChild>
-                <Link to="/conta" className={navLinkClass}>
-                  Minha conta
                 </Link>
               </SheetClose>
             </nav>
@@ -98,7 +102,11 @@ export function SiteHeader() {
           <Link to="/" className={navLinkClass} activeOptions={{ exact: true }}>
             Início
           </Link>
-          <Link to="/produtos" className={navLinkClass} activeOptions={{ exact: true, includeSearch: true }}>
+          <Link
+            to="/produtos"
+            className={navLinkClass}
+            activeOptions={{ exact: true, includeSearch: true }}
+          >
             Todos os produtos
           </Link>
           {categoryLinks.map((item) => (
@@ -127,24 +135,6 @@ export function SiteHeader() {
           >
             {searchOpen ? <X className="size-5!" /> : <Search className="size-5!" />}
           </Button>
-          <Button variant="ghost" size="icon-lg" asChild>
-            <Link to="/conta" aria-label="Minha conta">
-              <User className="size-5!" />
-            </Link>
-          </Button>
-          <Button variant="ghost" size="icon-lg" asChild className="relative">
-            <Link to="/carrinho" aria-label={`Carrinho, ${totals.itemCount} itens`}>
-              <ShoppingBag className="size-5!" />
-              {totals.itemCount > 0 ? (
-                <span
-                  data-testid="cart-count"
-                  className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-background bg-flame px-1 text-[0.65rem] font-extrabold text-flame-foreground"
-                >
-                  {totals.itemCount}
-                </span>
-              ) : null}
-            </Link>
-          </Button>
         </div>
       </div>
 
@@ -158,7 +148,7 @@ export function SiteHeader() {
               id="header-search"
               autoFocus
               type="search"
-              placeholder="Busque por mochila, caderno, Naruto..."
+              placeholder="Busque por mochila, estojo, Naruto..."
               value={term}
               onChange={(event) => setTerm(event.target.value)}
               className="h-11"

@@ -1,9 +1,17 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BadgeCheck, CreditCard, Headset, ShieldCheck, Sparkles, Star, Truck, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  CreditCard,
+  Headset,
+  ShieldCheck,
+  Sparkles,
+  Star,
+  Truck,
+  Zap,
+} from "lucide-react";
 
-import heroImage from "@/assets/hero.jpg.asset.json";
-import kitBanner from "@/assets/kit-banner.jpg.asset.json";
 import { ProductCard, ProductGridSkeleton } from "@/components/store/product-card";
 import { SectionHeading } from "@/components/store/section-heading";
 import { Button } from "@/components/ui/button";
@@ -17,12 +25,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Cadernos, mochilas, estojos, garrafas e kits escolares com estampas inspiradas nos seus animes favoritos. Frete para todo o Brasil e até 6x sem juros.",
+          "Mochilas, estojos, adesivos e vestuário anime selecionados, com compra segura na loja parceira. Links de afiliado (#publi).",
       },
       { property: "og:title", content: "Sekai Paper — Volta às aulas no modo anime" },
       {
         property: "og:description",
-        content: "Material escolar com estampas inspiradas em animes para começar o ano letivo um nível acima.",
+        content:
+          "Produtos de volta às aulas no modo anime, selecionados à mão e vendidos pela loja parceira.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -41,30 +50,62 @@ export const Route = createFileRoute("/")({
       <p className="mt-2 text-muted-foreground">Atualize a página para tentar de novo.</p>
     </div>
   ),
-  notFoundComponent: () => <div className="container-store py-24 text-center">Página não encontrada.</div>,
+  notFoundComponent: () => (
+    <div className="container-store py-24 text-center">Página não encontrada.</div>
+  ),
 });
 
 const benefits = [
-  { icon: ShieldCheck, title: "Compra segura", text: "Seus dados protegidos do carrinho à entrega." },
-  { icon: CreditCard, title: "Pagamento facilitado", text: "Pix com 5% off ou até 6x sem juros no cartão." },
-  { icon: BadgeCheck, title: "Produtos selecionados", text: "Materiais testados para aguentar o ano inteiro." },
-  { icon: Headset, title: "Atendimento personalizado", text: "Fale com gente que também é fã de anime." },
-  { icon: Truck, title: "Envio para todo o Brasil", text: "Frete grátis em compras acima de R$ 199." },
+  {
+    icon: ShieldCheck,
+    title: "Compra segura na loja parceira",
+    text: "Pagamento e entrega feitos pelo Mercado Livre.",
+  },
+  {
+    icon: CreditCard,
+    title: "Preço conferido no anúncio",
+    text: "Preço e frete finais aparecem na página do produto.",
+  },
+  {
+    icon: BadgeCheck,
+    title: "Produtos selecionados",
+    text: "Curadoria manual de itens de volta às aulas anime.",
+  },
+  {
+    icon: Headset,
+    title: "Contato direto",
+    text: "Dúvida sobre a vitrine? Chama no e-mail ou WhatsApp.",
+  },
+  {
+    icon: Truck,
+    title: "Entrega pela loja parceira",
+    text: "Prazo, troca e garantia direto com quem vende.",
+  },
 ];
 
-const marquee = ["Volta às aulas 2027", "新学期", "Estampas originais", "文房具", "Frete para todo o Brasil", "アニメ", "Até 6x sem juros", "学校"];
+const marquee = [
+  "Volta às aulas 2027",
+  "新学期",
+  "Produtos selecionados",
+  "文房具",
+  "#publi links de afiliado",
+  "アニメ",
+  "Compra na loja parceira",
+  "学校",
+];
 
 function Index() {
   const { data: products } = useSuspenseQuery(productsQuery);
-  const bestSellers = products.filter((product) => product.bestSeller).slice(0, 4);
-  const featured = products.filter((product) => product.featured && !product.bestSeller).slice(0, 4);
-  const showcase = [...bestSellers, ...featured].slice(0, 8);
+  const showcase = products;
 
   return (
     <>
       {/* Hero */}
       <section className="relative overflow-hidden border-b-2 border-ink">
-        <div className="halftone-fade pointer-events-none absolute inset-0 text-primary/25" aria-hidden="true" />
+        <div
+          className="halftone-fade pointer-events-none absolute inset-0 text-primary/25"
+          aria-hidden="true"
+        />
         <span
           className="pointer-events-none absolute left-2 top-10 hidden font-display text-7xl leading-none text-primary/10 [writing-mode:vertical-rl] xl:block"
           aria-hidden="true"
@@ -81,12 +122,15 @@ function Index() {
               Volta às aulas no{" "}
               <span className="relative inline-block text-primary">
                 modo anime!
-                <span className="absolute -bottom-1 left-0 h-2 w-full -skew-x-12 bg-flame" aria-hidden="true" />
+                <span
+                  className="absolute -bottom-1 left-0 h-2 w-full -skew-x-12 bg-flame"
+                  aria-hidden="true"
+                />
               </span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-              Seu ano letivo merece um nível acima. Encontre materiais escolares com estampas dos seus
-              universos favoritos.
+              Seu ano letivo merece um nível acima. Encontre materiais escolares com estampas dos
+              seus universos favoritos.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button variant="manga" size="xl" asChild>
@@ -101,23 +145,28 @@ function Index() {
             </div>
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t-2 border-dashed border-border pt-6">
               {[
-                ["7", "universos de anime"],
-                ["6x", "sem juros"],
-                ["5%", "off no Pix"],
+                ["5", "universos de anime"],
+                ["6", "produtos selecionados"],
+                ["#publi", "links de afiliado"],
               ].map(([value, label]) => (
                 <div key={label}>
                   <dt className="font-display text-2xl text-ink">{value}</dt>
-                  <dd className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{label}</dd>
+                  <dd className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    {label}
+                  </dd>
                 </div>
               ))}
             </dl>
           </div>
 
           <div className="relative mx-auto w-full max-w-xl">
-            <div className="speedlines pointer-events-none absolute -inset-10 text-primary/30" aria-hidden="true" />
+            <div
+              className="speedlines pointer-events-none absolute -inset-10 text-primary/30"
+              aria-hidden="true"
+            />
             <div className="relative rotate-2 overflow-hidden rounded-2xl border-2 border-ink shadow-manga">
               <img
-                src={heroImage.url}
+                src={"/produtos/hero.jpg"}
                 alt="Mochila, cadernos, estojo, garrafa e canetas com estampas em estilo mangá"
                 width={1400}
                 height={1050}
@@ -132,9 +181,9 @@ function Index() {
             <div className="absolute -bottom-5 right-2 flex rotate-3 items-center gap-2 rounded-lg border-2 border-ink bg-card px-3 py-2 shadow-manga-sm sm:-right-4">
               <Star className="size-5 fill-electric text-ink" />
               <p className="text-xs font-extrabold uppercase leading-tight text-ink">
-                Frete grátis
+                Compra segura
                 <br />
-                acima de R$ 199
+                no Mercado Livre
               </p>
             </div>
           </div>
@@ -142,7 +191,10 @@ function Index() {
       </section>
 
       {/* Faixa */}
-      <div className="overflow-hidden border-b-2 border-ink bg-primary py-3 text-primary-foreground" aria-hidden="true">
+      <div
+        className="overflow-hidden border-b-2 border-ink bg-primary py-3 text-primary-foreground"
+        aria-hidden="true"
+      >
         <div className="flex w-max animate-marquee gap-10 whitespace-nowrap font-display text-sm uppercase">
           {[...marquee, ...marquee, ...marquee, ...marquee].map((item, index) => (
             <span key={index} className="flex items-center gap-10">
@@ -159,7 +211,7 @@ function Index() {
           eyebrow="Categorias"
           kana="カテゴリー"
           title="Monte seu arsenal escolar"
-          description="Do caderno à mochila, tudo com a cara do seu anime favorito."
+          description="Da mochila ao adesivo, tudo com a cara do seu anime favorito."
         />
         <div className="mt-10 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-3">
           {categories.map((category) => (
@@ -178,12 +230,17 @@ function Index() {
                   loading="lazy"
                   className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <span className="absolute right-3 top-3 rounded-md bg-ink px-2 py-1 text-xs font-bold text-ink-foreground" aria-hidden="true">
+                <span
+                  className="absolute right-3 top-3 rounded-md bg-ink px-2 py-1 text-xs font-bold text-ink-foreground"
+                  aria-hidden="true"
+                >
                   {category.kana}
                 </span>
               </div>
               <div className="flex flex-1 flex-col gap-3 border-t-2 border-ink p-4 sm:flex-row sm:items-center sm:justify-between">
-                <h3 className="font-display text-sm uppercase text-ink sm:text-base">{category.name}</h3>
+                <h3 className="font-display text-sm uppercase text-ink sm:text-base">
+                  {category.name}
+                </h3>
                 <span className="inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-primary">
                   Ver produtos
                   <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
@@ -198,10 +255,10 @@ function Index() {
       <section className="border-y-2 border-ink bg-secondary/60">
         <div className="container-store py-16 sm:py-20">
           <SectionHeading
-            eyebrow="Mais vendidos"
+            eyebrow="Selecionados"
             kana="ベストセラー"
             title="Os favoritos da galera"
-            description="Os itens que mais saem das prateleiras nesta volta às aulas."
+            description="Os favoritos da vitrine para esta volta às aulas."
             action={
               <Button variant="ink" asChild>
                 <Link to="/produtos" search={{ maisVendidos: true }}>
@@ -211,7 +268,7 @@ function Index() {
               </Button>
             }
           />
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {showcase.map((product) => (
               <ProductCard key={product.id} product={product} />
             ))}
@@ -221,14 +278,17 @@ function Index() {
 
       {/* Coleções */}
       <section className="relative overflow-hidden bg-ink text-ink-foreground">
-        <div className="halftone-fade pointer-events-none absolute inset-0 text-primary/50" aria-hidden="true" />
+        <div
+          className="halftone-fade pointer-events-none absolute inset-0 text-primary/50"
+          aria-hidden="true"
+        />
         <div className="container-store relative py-16 sm:py-20">
           <SectionHeading
             inverted
             eyebrow="Coleções por universo"
             kana="コレクション"
             title="Escolha o seu universo"
-            description="Estampas originais inspiradas nos animes que marcaram gerações. Não são produtos oficiais nem licenciados."
+            description="Universos que marcaram gerações. Não são produtos oficiais nem licenciados."
           />
           <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
             {collections.map((collection, index) => (
@@ -251,7 +311,9 @@ function Index() {
                   <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-electric">
                     {collection.theme}
                   </p>
-                  <h3 className={`mt-1 font-display uppercase text-ink-foreground ${index === 0 ? "text-2xl sm:text-3xl" : "text-base sm:text-lg"}`}>
+                  <h3
+                    className={`mt-1 font-display uppercase text-ink-foreground ${index === 0 ? "text-2xl sm:text-3xl" : "text-base sm:text-lg"}`}
+                  >
                     {collection.name}
                   </h3>
                 </div>
@@ -277,7 +339,7 @@ function Index() {
       <section className="container-store py-16 sm:py-20">
         <div className="relative overflow-hidden rounded-2xl border-2 border-ink bg-ink shadow-manga">
           <img
-            src={kitBanner.url}
+            src={"/produtos/kit-banner.jpg"}
             alt=""
             width={1400}
             height={788}
@@ -287,17 +349,23 @@ function Index() {
           <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-transparent" />
           <div className="relative max-w-xl px-6 py-14 sm:px-12 sm:py-20">
             <p className="inline-block -rotate-2 rounded-md bg-flame px-3 py-1 text-xs font-extrabold uppercase tracking-[0.2em] text-flame-foreground">
-              10% off com 3 itens ou mais
+              Monte seu kit anime
             </p>
             <h2 className="mt-5 font-display text-3xl uppercase text-ink-foreground sm:text-5xl">
-              Monte seu kit e <span className="text-electric">economize!</span>
+              Monte seu kit <span className="text-electric">anime!</span>
             </h2>
             <p className="mt-4 text-lg text-ink-foreground/80">
-              Tudo o que você precisa para começar o ano com estilo.
+              Mochila, estojo e adesivos combinando para começar o ano com estilo. Compra de cada
+              item na loja parceira.
             </p>
-            <Button variant="flame" size="xl" asChild className="mt-8 border-ink-foreground shadow-none hover:shadow-none">
-              <Link to="/monte-seu-kit">
-                Montar meu kit
+            <Button
+              variant="flame"
+              size="xl"
+              asChild
+              className="mt-8 border-ink-foreground shadow-none hover:shadow-none"
+            >
+              <Link to="/produtos">
+                Ver produtos
                 <ArrowRight />
               </Link>
             </Button>

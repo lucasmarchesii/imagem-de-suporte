@@ -11,10 +11,13 @@ export const Route = createFileRoute("/colecoes")({
       {
         name: "description",
         content:
-          "Material escolar com estampas originais inspiradas em Naruto, Dragon Ball, One Piece, Demon Slayer, Jujutsu Kaisen, Pokémon e My Hero Academia.",
+          "Produtos selecionados de One Piece, Naruto, Dragon Ball, Jujutsu Kaisen e Studio Ghibli, com compra na loja parceira.",
       },
       { property: "og:title", content: "Coleções de anime — Sekai Paper" },
-      { property: "og:description", content: "Escolha seu universo e monte o material escolar inteiro no mesmo tema." },
+      {
+        property: "og:description",
+        content: "Escolha seu universo e monte o material escolar inteiro no mesmo tema.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -29,7 +32,7 @@ function CollectionsPage() {
         eyebrow="Coleções de anime"
         kana="アニメ"
         title="Escolha o seu universo"
-        description="Estampas originais criadas pela Sekai Paper, inspiradas nos animes favoritos da galera. Não são produtos oficiais nem licenciados."
+        description="Produtos de vendedores parceiros inspirados nos animes favoritos da galera. Não são produtos oficiais nem licenciados."
       />
       <div className="container-store grid gap-6 py-12 sm:grid-cols-2 lg:grid-cols-3">
         {collections.map((collection) => {
@@ -55,9 +58,13 @@ function CollectionsPage() {
                 </span>
               </div>
               <div className="flex flex-1 flex-col border-t-2 border-ink p-5">
-                <p className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-primary">{collection.theme}</p>
+                <p className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-primary">
+                  {collection.theme}
+                </p>
                 <h2 className="mt-1 font-display text-xl uppercase text-ink">{collection.name}</h2>
-                <p className="mt-2 flex-1 text-sm text-muted-foreground">{collection.description}</p>
+                <p className="mt-2 flex-1 text-sm text-muted-foreground">
+                  {collection.description}
+                </p>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-extrabold uppercase tracking-wider text-primary">
                   Ver produtos
                   <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
