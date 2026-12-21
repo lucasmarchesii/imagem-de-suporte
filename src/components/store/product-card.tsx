@@ -50,7 +50,7 @@ export function ProductCard({ product }: { product: Product }) {
         <Button variant="manga" className="mt-3 w-full" asChild>
           <a href={product.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer">
             <ExternalLink />
-            Comprar no {product.storeName}
+            Comprar agora
           </a>
         </Button>
       </div>

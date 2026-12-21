@@ -59,7 +59,7 @@ const benefits = [
   {
     icon: ShieldCheck,
     title: "Compra protegida",
-    text: "Pagamento e entrega pelo Mercado Livre.",
+    text: "Pagamento seguro e entrega pela loja do anúncio.",
   },
   {
     icon: CreditCard,

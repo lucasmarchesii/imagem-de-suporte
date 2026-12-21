@@ -45,7 +45,7 @@ const pages: Record<string, InfoPage> = {
         <p>
           A Sekai Paper seleciona achados de volta às aulas e vestuário com tema anime para você
           montar seu kit sem garimpar a internet inteira. A gente pesquisa, compara e indica os
-          favoritos; ao clicar em comprar, você finaliza no Mercado Livre, onde acontecem
+          favoritos; ao clicar em comprar, você finaliza na loja parceira, onde acontecem
           pagamento, entrega, troca e garantia.
         </p>
         <p>
@@ -93,7 +93,7 @@ const pages: Record<string, InfoPage> = {
         </ul>
         <h2>Links externos</h2>
         <p>
-          Ao clicar em comprar, você vai para a loja do anúncio (por exemplo, Mercado Livre), que
+          Ao clicar em comprar, você vai para a loja do anúncio, que
           tem a própria política de privacidade e processa a compra. Não controlamos o tratamento
           de dados feito por ela.
         </p>

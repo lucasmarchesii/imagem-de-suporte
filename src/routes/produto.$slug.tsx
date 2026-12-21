@@ -181,7 +181,7 @@ function ProductPage() {
           <Button variant="manga" size="xl" className="mt-6 w-full" asChild>
             <a href={product.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer">
               <ExternalLink />
-              Comprar no {product.storeName}
+              Comprar agora
             </a>
           </Button>
 
@@ -191,8 +191,7 @@ function ProductPage() {
             </h2>
             <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
-                <ShieldCheck className="size-4 shrink-0 text-primary" /> Compra protegida pelo{" "}
-                {product.storeName}
+                <ShieldCheck className="size-4 shrink-0 text-primary" /> Pagamento seguro
               </li>
               <li className="flex items-center gap-2">
                 <RefreshCcw className="size-4 shrink-0 text-primary" /> Troca e garantia conforme o

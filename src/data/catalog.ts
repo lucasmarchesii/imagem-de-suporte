@@ -1,6 +1,6 @@
 /**
  * Vitrine de afiliado da Sekai Paper.
- * Os produtos são vendidos e entregues pela loja parceira (Mercado Livre);
+ * Os produtos são vendidos e entregues pela loja parceira;
  * os links abaixo já levam o rastreio de afiliado. Preços são os vistos na
  * loja parceira e podem variar — a página do produto é a referência final.
  * As imagens são ilustrativas do tema/produto; confira as fotos reais no anúncio.
@@ -43,7 +43,6 @@ export type Product = {
   details: string[];
   /** Link de afiliado (já rastreado) para a loja parceira. */
   affiliateUrl: string;
-  storeName: string;
   bestSeller: boolean;
   featured: boolean;
   createdAt: string;
@@ -139,7 +138,6 @@ export const products: Product[] = [
       "Confira medidas e compartimentos no anúncio",
     ],
     affiliateUrl: "https://meli.la/2Na1Nuq",
-    storeName: "Mercado Livre",
     bestSeller: true,
     featured: true,
     createdAt: "2026-12-21",
@@ -164,7 +162,6 @@ export const products: Product[] = [
       "Complemento ideal para qualquer kit escolar",
     ],
     affiliateUrl: "https://meli.la/1ZsupVn",
-    storeName: "Mercado Livre",
     bestSeller: false,
     featured: true,
     createdAt: "2026-12-21",
@@ -190,7 +187,6 @@ export const products: Product[] = [
       "Confira divisórias e medidas no anúncio",
     ],
     affiliateUrl: "https://meli.la/1JhTP6L",
-    storeName: "Mercado Livre",
     bestSeller: true,
     featured: false,
     createdAt: "2026-12-21",
@@ -214,7 +210,6 @@ export const products: Product[] = [
       "Confira medidas e capacidade no anúncio",
     ],
     affiliateUrl: "https://meli.la/1P2ErTp",
-    storeName: "Mercado Livre",
     bestSeller: true,
     featured: true,
     createdAt: "2026-12-21",
@@ -239,7 +234,6 @@ export const products: Product[] = [
       "Confira medidas e itens inclusos no anúncio",
     ],
     affiliateUrl: "https://meli.la/2eP13dX",
-    storeName: "Mercado Livre",
     bestSeller: false,
     featured: true,
     createdAt: "2026-12-21",
@@ -264,7 +258,6 @@ export const products: Product[] = [
       "Confira tabela de medidas no anúncio",
     ],
     affiliateUrl: "https://meli.la/2DzRPMW",
-    storeName: "Mercado Livre",
     bestSeller: false,
     featured: false,
     createdAt: "2026-12-21",
