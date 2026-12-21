@@ -3,9 +3,9 @@ import { describe, expect, it } from "vitest";
 import { categories, collections, products } from "@/data/catalog";
 
 describe("catálogo de afiliado", () => {
-  it("tem os 16 produtos reais com link de afiliado rastreado", () => {
-    expect(products).toHaveLength(16);
-    expect(new Set(products.map((product) => product.affiliateUrl)).size).toBe(16);
+  it("tem os 17 produtos reais com link de afiliado rastreado", () => {
+    expect(products).toHaveLength(17);
+    expect(new Set(products.map((product) => product.affiliateUrl)).size).toBe(17);
     for (const product of products) {
       expect(product.affiliateUrl).toMatch(/^https:\/\/meli\.la\//);
       expect(product.price).toBeGreaterThan(0);

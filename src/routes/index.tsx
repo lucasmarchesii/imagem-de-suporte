@@ -146,7 +146,7 @@ function Index() {
             <dl className="mt-10 grid max-w-md grid-cols-3 gap-4 border-t-2 border-dashed border-border pt-6">
               {[
                 ["7", "universos de anime"],
-                ["16", "produtos selecionados"],
+                ["17", "produtos selecionados"],
                 ["100%", "curadoria anime"],
               ].map(([value, label]) => (
                 <div key={label}>

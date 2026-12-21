@@ -355,31 +355,6 @@ export const products: Product[] = [
     createdAt: "2026-12-21",
   },
   {
-    id: "mochila-demon-slayer-nezuko",
-    slug: "mochila-demon-slayer-nezuko",
-    name: "Mochila Demon Slayer Nezuko",
-    category: "mochilas",
-    collection: "demon-slayer",
-    price: 15094,
-    oldPrice: 15892,
-    image: "/produtos/mochila-demon-slayer-nezuko.webp",
-    imageAlt:
-      "Mochila rosa e preta com bambu, flores de cerejeira e padrão geométrico inspirado na Nezuko (imagem ilustrativa)",
-    summary: "Mochila rosa e preta inspirada na Nezuko, com bambu e flores de cerejeira.",
-    description:
-      "Para quem prefere o lado delicado de Demon Slayer: mochila em rosa e preto com referências à Nezuko, entre bambu, sakura e padrões geométricos. Confira medidas, compartimentos, variações, prazo e avaliações antes de finalizar.",
-    details: [
-      "Tema Nezuko em rosa e preto",
-      "Estampa delicada, diferente do comum",
-      "Boa para escola e passeios",
-    ],
-    affiliateUrl: "https://meli.la/1gLXcKg",
-    bestSeller: false,
-    featured: true,
-    isNew: true,
-    createdAt: "2026-12-21",
-  },
-  {
     id: "kit-cadernos-naruto-animativa",
     slug: "kit-4-cadernos-brochurao-naruto-animativa",
     name: "Kit 4 Cadernos Brochurão Naruto Animativa",
@@ -448,30 +423,6 @@ export const products: Product[] = [
       "Kit prático para o ano inteiro",
     ],
     affiliateUrl: "https://meli.la/2voyZuh",
-    bestSeller: false,
-    featured: false,
-    isNew: true,
-    createdAt: "2026-12-21",
-  },
-  {
-    id: "kit-material-escolar-naruto",
-    slug: "kit-material-escolar-completo-naruto",
-    name: "Kit Material Escolar Completo Naruto",
-    category: "cadernos",
-    collection: "naruto",
-    price: 8890,
-    image: "/produtos/kit-material-naruto.webp",
-    imageAlt:
-      "Kit escolar laranja e preto com caderno, estojo, canetas, lápis, borracha e apontador em tema ninja (imagem ilustrativa)",
-    summary: "Kit de material escolar no tema Naruto para começar o ano sem faltar nada.",
-    description:
-      "Aquele kit pronto para quem quer resolver a papelaria de uma vez, tudo no clima ninja de Naruto e combinando entre si. Confira a lista exata de itens inclusos, quantidades, variações e avaliações antes de finalizar.",
-    details: [
-      "Papelaria reunida em um kit só",
-      "Tema Naruto combinando nas peças",
-      "Ótimo como presente de volta às aulas",
-    ],
-    affiliateUrl: "https://meli.la/13YSRu6",
     bestSeller: false,
     featured: false,
     isNew: true,
@@ -549,6 +500,80 @@ export const products: Product[] = [
     isNew: true,
     createdAt: "2026-12-21",
   },
+  {
+    id: "sketchbook-naruto",
+    slug: "caderno-sketchbook-naruto-21x14",
+    name: "Caderno Sketchbook Naruto 21x14 cm",
+    category: "cadernos",
+    collection: "naruto",
+    price: 2450,
+    image: "/produtos/sketchbook-naruto.webp",
+    imageAlt:
+      "Sketchbook preto e laranja com símbolo ninja em espiral e folhas ao vento (imagem ilustrativa)",
+    summary: "Sketchbook compacto no clima Naruto para desenho, treino e anotações rápidas.",
+    description:
+      "Para rabiscar personagem, treinar traço ou guardar ideias no caminho: sketchbook em preto e laranja com o clima ninja de Naruto, em tamanho prático para levar na mochila. Confira tipo de folha, gramatura, quantidade de páginas e avaliações antes de finalizar.",
+    details: [
+      "Formato compacto 21x14 cm, fácil de carregar",
+      "Visual ninja em preto e laranja",
+      "Bom para desenho, treino e anotações",
+    ],
+    affiliateUrl: "https://meli.la/1ABoSJ2",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-21",
+  },
+  {
+    id: "etiquetas-naruto",
+    slug: "100-etiquetas-adesivas-naruto",
+    name: "100 Etiquetas Adesivas Naruto",
+    category: "acessorios",
+    collection: "naruto",
+    price: 2180,
+    image: "/produtos/etiquetas-naruto.webp",
+    imageAlt:
+      "Cartelas de etiquetas adesivas coloridas com espirais, nuvens vermelhas e shurikens (imagem ilustrativa)",
+    summary: "100 etiquetas adesivas no tema Naruto para identificar cadernos, livros e material.",
+    description:
+      "O detalhe que salva o material de sumir na sala: 100 etiquetas adesivas com o clima ninja de Naruto para marcar cadernos, livros, estojo e o que mais for para a escola. Confira tamanhos, modelos, material e avaliações antes de finalizar.",
+    details: [
+      "100 etiquetas em um pacote só",
+      "Tema ninja para identificar o material",
+      "Complemento barato para o kit escolar",
+    ],
+    affiliateUrl: "https://meli.la/2LmUV9o",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-21",
+  },
+  {
+    id: "caderno-one-piece-1-materia",
+    slug: "caderno-universitario-one-piece-1-materia-80-folhas",
+    name: "Caderno Universitário One Piece 1 Matéria 80 Folhas",
+    category: "cadernos",
+    collection: "one-piece",
+    price: 2094,
+    oldPrice: 3490,
+    image: "/produtos/caderno-one-piece-1-materia.webp",
+    imageAlt:
+      "Caderno universitário de espiral com navio pirata, ondas, chapéu de palha e mapa do tesouro (imagem ilustrativa)",
+    summary: "Caderno universitário de 1 matéria e 80 folhas com navio pirata e ondas de One Piece.",
+    description:
+      "Um caderno só para a matéria favorita, com navio, ondas e mapa do tesouro no clima de One Piece. Formato universitário de 1 matéria para quem prefere separar tudo por caderno. Confira pautado, capa da variação, gramatura e avaliações antes de finalizar.",
+    details: [
+      "1 matéria com 80 folhas",
+      "Formato universitário de espiral",
+      "Capa pirata em azul, vermelho e dourado",
+    ],
+    affiliateUrl: "https://meli.la/1MLrxNa",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-21",
+  },
+
 ];
 
 export const productsById: Record<string, Product> = Object.fromEntries(
