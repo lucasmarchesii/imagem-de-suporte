@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { CookieBanner } from "@/components/store/cookie-banner";
 import { SiteFooter } from "@/components/store/site-footer";
 import { SiteHeader } from "@/components/store/site-header";
 
@@ -143,6 +144,7 @@ function RootComponent() {
         </main>
         <SiteFooter />
       </div>
+      <CookieBanner />
     </QueryClientProvider>
   );
 }
