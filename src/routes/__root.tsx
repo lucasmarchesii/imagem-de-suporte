@@ -134,6 +134,31 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[href]");
+      if (!a) return;
+      const href = a.href;
+      const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+      w.dataLayer = w.dataLayer || [];
+      if (href.includes("meli.la")) {
+        w.dataLayer.push({
+          event: "product_click",
+          product_url: href,
+          page_path: window.location.pathname,
+        });
+      } else if (href.includes("/produto/")) {
+        w.dataLayer.push({
+          event: "product_view_click",
+          product_path: new URL(href).pathname,
+          page_path: window.location.pathname,
+        });
+      }
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
