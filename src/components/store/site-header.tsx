@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/sheet";
 
 const navLinkClass =
-  "rounded-md px-2.5 py-2 text-sm font-bold text-ink transition-colors hover:bg-accent hover:text-primary data-[status=active]:text-primary";
+  "flex min-h-11 items-center rounded-md px-2.5 py-2 text-sm font-bold text-ink transition-colors hover:bg-accent hover:text-primary data-[status=active]:text-primary";
 
 const categoryLinks = [
   { label: "Mochilas", categoria: "mochilas" },
@@ -48,7 +48,7 @@ export function SiteHeader() {
       <div className="container-store flex h-16 items-center gap-3">
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="ghost" size="icon-lg" className="lg:hidden" aria-label="Abrir menu">
+            <Button variant="ghost" size="icon-lg" className="size-11 lg:hidden" aria-label="Abrir menu">
               <Menu className="size-5!" />
             </Button>
           </SheetTrigger>
@@ -129,6 +129,7 @@ export function SiteHeader() {
           <Button
             variant="ghost"
             size="icon-lg"
+            className="size-11"
             aria-label={searchOpen ? "Fechar pesquisa" : "Pesquisar"}
             aria-expanded={searchOpen}
             onClick={() => setSearchOpen((open) => !open)}

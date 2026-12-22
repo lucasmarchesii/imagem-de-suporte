@@ -238,3 +238,33 @@
     animation: none;
   }
 }
+
+/* Aviso de cookies: só aparência. Botões com 44px de altura e fáceis de tocar no celular. */
+[role="dialog"][aria-label="Aviso de cookies"] button {
+  min-height: 2.75rem;
+  padding-inline: 1.25rem;
+  font-weight: 700;
+}
+
+@media (max-width: 639px) {
+  [role="dialog"][aria-label="Aviso de cookies"] {
+    padding: 0.875rem;
+  }
+
+  [role="dialog"][aria-label="Aviso de cookies"] button {
+    flex: 1 1 0;
+  }
+}
+
+/* Contorno deslocado dos títulos do topo, no estilo de capa de mangá */
+@utility text-pop {
+  text-shadow: 0.06em 0.06em 0 var(--primary);
+}
+
+@utility text-pop-flame {
+  text-shadow: 0.06em 0.06em 0 var(--flame);
+}
+
+@utility shadow-pop {
+  box-shadow: 5px 5px 0 0 var(--electric);
+}

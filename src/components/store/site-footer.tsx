@@ -3,7 +3,8 @@ import { Mail, MessageCircle } from "lucide-react";
 
 import { Logo } from "@/components/store/logo";
 
-const linkClass = "text-sm text-ink-foreground/70 transition-colors hover:text-electric";
+const linkClass =
+  "inline-flex min-h-11 items-center text-sm text-ink-foreground/70 transition-colors hover:text-electric";
 
 export function SiteFooter() {
   return (
@@ -12,7 +13,7 @@ export function SiteFooter() {
         className="halftone-fade pointer-events-none absolute inset-0 text-primary/40"
         aria-hidden="true"
       />
-      <div className="container-store relative grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr]">
+      <div className="container-store relative grid gap-8 py-10 sm:gap-10 sm:py-14 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1.4fr]">
         <div className="space-y-4">
           <Logo inverted />
           <p className="max-w-xs text-sm text-ink-foreground/70">
@@ -25,7 +26,7 @@ export function SiteFooter() {
           <h2 className="text-xs font-extrabold uppercase tracking-[0.22em] text-electric">
             Institucional
           </h2>
-          <ul className="space-y-2">
+          <ul>
             <li>
               <Link to="/info/$slug" params={{ slug: "sobre" }} className={linkClass}>
                 Sobre a Sekai Paper
@@ -58,12 +59,12 @@ export function SiteFooter() {
           <h2 className="text-xs font-extrabold uppercase tracking-[0.22em] text-electric">
             Contato
           </h2>
-          <ul className="space-y-2 text-sm text-ink-foreground/70">
+          <ul className="text-sm text-ink-foreground/70">
             <li className="flex items-center gap-2">
               <Mail className="size-4 shrink-0" />
               <a
                 href="mailto:lucasmarchesigomes82@gmail.com"
-                className="break-all hover:text-electric"
+                className="inline-flex min-h-11 items-center break-all hover:text-electric"
               >
                 lucasmarchesigomes82@gmail.com
               </a>
@@ -74,7 +75,7 @@ export function SiteFooter() {
                 href="https://wa.me/5527997156325"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-electric"
+                className="inline-flex min-h-11 items-center hover:text-electric"
               >
                 WhatsApp 27 99715-6325
               </a>

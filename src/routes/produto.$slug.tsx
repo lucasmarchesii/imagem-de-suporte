@@ -90,10 +90,10 @@ function ProductPage() {
     .slice(0, 4);
 
   return (
-    <div className="container-store py-8 sm:py-12">
+    <div className="container-store py-3 sm:py-12">
       <nav
         aria-label="Navegação estrutural"
-        className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground"
+        className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center"
       >
         <Link to="/" className="hover:text-primary">
           Início
@@ -112,10 +112,10 @@ function ProductPage() {
         </Link>
       </nav>
 
-      <div className="mt-6 grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
-        {/* Galeria */}
-        <div>
-          <div className="relative overflow-hidden rounded-2xl border-2 border-ink bg-secondary shadow-manga">
+      <div className="grid gap-4 lg:mt-6 lg:grid-cols-[1.05fr_1fr] lg:gap-14">
+        {/* Galeria — no celular a foto fica mais baixa para o preço e o botão caberem na primeira tela */}
+        <div className="contents lg:block">
+          <div className="relative order-1 overflow-hidden rounded-2xl border-2 border-ink bg-card shadow-manga-sm sm:bg-secondary sm:shadow-manga">
             <ProductBadges product={product} />
             <img
               src={product.image}
@@ -124,12 +124,12 @@ function ProductPage() {
               height={1000}
               fetchPriority="high"
               className={cn(
-                "aspect-square w-full object-cover transition-transform duration-500",
+                "aspect-[16/9] w-full object-contain transition-transform duration-500 sm:aspect-square sm:object-cover",
                 view.imageClass,
               )}
             />
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-3">
+          <div className="order-5 grid grid-cols-3 gap-3 lg:mt-4">
             {views.map((item) => (
               <button
                 key={item.id}
@@ -158,39 +158,48 @@ function ProductPage() {
         </div>
 
         {/* Informações */}
-        <div>
-          <Link
-            to="/produtos"
-            search={{ anime: product.collection }}
-            className="text-xs font-extrabold uppercase tracking-[0.2em] text-primary hover:underline"
-          >
-            {collectionName(product.collection)}
-          </Link>
-          <h1 className="mt-2 font-display text-3xl uppercase text-ink sm:text-4xl">
-            {product.name}
-          </h1>
-          <p className="mt-3 text-lg text-muted-foreground">{product.summary}</p>
+        <div className="contents lg:block">
+          <div className="order-2">
+            <Link
+              to="/produtos"
+              search={{ anime: product.collection }}
+              className="inline-flex min-h-11 items-center text-xs font-extrabold uppercase tracking-[0.2em] text-primary hover:underline"
+            >
+              {collectionName(product.collection)}
+            </Link>
+            <h1 className="font-display text-xl uppercase text-ink sm:text-3xl lg:text-4xl">
+              {product.name}
+            </h1>
+          </div>
+          <p className="order-6 text-base text-muted-foreground sm:text-lg lg:mt-3">
+            {product.summary}
+          </p>
 
-          <div className="mt-6 rounded-xl border-2 border-ink bg-card p-5">
+          <div className="order-3 rounded-xl border-2 border-ink bg-card px-4 py-3 sm:p-5 lg:mt-6">
             {product.oldPrice ? (
               <span className="mr-3 align-middle text-lg font-semibold text-muted-foreground line-through">
                 {formatBRL(product.oldPrice)}
               </span>
             ) : null}
-            <span className="font-display text-4xl text-ink">{formatBRL(product.price)}</span>
-            <p className="mt-2 text-sm text-muted-foreground">
+            <span className="font-display text-3xl text-ink sm:text-4xl">{formatBRL(product.price)}</span>
+            <p className="mt-1 text-sm text-muted-foreground sm:mt-2">
               preço consultado em 21/12/2026 · confira o valor final ao finalizar
             </p>
           </div>
 
-          <Button variant="manga" size="xl" className="mt-6 w-full" asChild>
+          <Button
+            variant="flame"
+            size="xl"
+            className="order-4 h-16 w-full text-lg sm:text-xl lg:mt-6 [&_svg]:size-5"
+            asChild
+          >
             <a href={product.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer">
               <ExternalLink />
               Comprar agora
             </a>
           </Button>
 
-          <div className="mt-6 rounded-xl border-2 border-border bg-card p-5">
+          <div className="order-7 rounded-xl border-2 border-border bg-card p-5 lg:mt-6">
             <h2 className="text-sm font-extrabold uppercase tracking-wider text-ink">
               Compra protegida
             </h2>
@@ -209,7 +218,7 @@ function ProductPage() {
             </ul>
           </div>
 
-          <div className="mt-8">
+          <div className="order-8 mt-4 lg:mt-8">
             <h2 className="font-display text-xl uppercase text-ink">Descrição</h2>
             <p className="mt-3 leading-relaxed text-muted-foreground">{product.description}</p>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -228,7 +237,7 @@ function ProductPage() {
         </div>
       </div>
 
-      <section className="mt-16 border-t-2 border-ink pt-12">
+      <section className="mt-12 border-t-2 border-ink pt-10 sm:mt-16 sm:pt-12">
         <h2 className="font-display text-2xl uppercase text-ink sm:text-3xl">
           Combina com este produto
         </h2>

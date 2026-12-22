@@ -40,11 +40,15 @@ export function ProductCard({ product }: { product: Product }) {
           {collectionName(product.collection)}
         </p>
         <h3 className="text-base font-bold leading-snug text-ink">
-          <Link to="/produto/$slug" params={{ slug: product.slug }} className="hover:text-primary">
+          <Link
+            to="/produto/$slug"
+            params={{ slug: product.slug }}
+            className="flex min-h-11 items-center hover:text-primary"
+          >
             {product.name}
           </Link>
         </h3>
-        <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-2">
+        <div className="mt-auto flex flex-wrap items-baseline gap-x-2">
           {product.oldPrice ? (
             <span className="text-sm font-semibold text-muted-foreground line-through">
               {formatBRL(product.oldPrice)}
@@ -52,7 +56,7 @@ export function ProductCard({ product }: { product: Product }) {
           ) : null}
           <span className="text-xl font-extrabold text-ink">{formatBRL(product.price)}</span>
         </div>
-        <Button variant="manga" className="mt-3 w-full" asChild>
+        <Button variant="manga" className="mt-3 h-12 w-full text-base" asChild>
           <a href={product.affiliateUrl} target="_blank" rel="sponsored noopener noreferrer">
             <ExternalLink />
             Comprar agora
