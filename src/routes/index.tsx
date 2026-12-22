@@ -164,7 +164,7 @@ function Index() {
             <dl className="mt-8 grid max-w-md grid-cols-3 gap-2 sm:gap-3">
               {[
                 ["7", "universos de anime"],
-                ["17", "produtos selecionados"],
+                ["26", "produtos selecionados"],
                 ["100%", "curadoria anime"],
               ].map(([value, label]) => (
                 <div
@@ -197,7 +197,7 @@ function Index() {
             </div>
             <div className="absolute -top-4 left-0 -rotate-6 rounded-lg border-2 border-ink-foreground bg-flame px-3 py-2 text-flame-foreground sm:-left-6">
               <p className="font-display text-lg leading-none">NOVO!</p>
-              <p className="text-[0.65rem] font-bold uppercase tracking-wider">17 achados anime</p>
+              <p className="text-[0.65rem] font-bold uppercase tracking-wider">26 achados anime</p>
             </div>
             <div className="absolute -bottom-5 right-1 flex rotate-3 items-center gap-2 rounded-lg border-2 border-ink bg-card px-3 py-2 sm:-right-4">
               <Star className="size-5 shrink-0 fill-electric text-ink" />

@@ -183,7 +183,7 @@ function ProductPage() {
             ) : null}
             <span className="font-display text-3xl text-ink sm:text-4xl">{formatBRL(product.price)}</span>
             <p className="mt-1 text-sm text-muted-foreground sm:mt-2">
-              preço consultado em 21/12/2026 · confira o valor final ao finalizar
+              preço consultado em {product.priceCheckedAt ?? "21/12/2026"} · confira o valor final ao finalizar
             </p>
           </div>
 

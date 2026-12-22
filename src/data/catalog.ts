@@ -11,6 +11,7 @@ export type CategoryId =
   | "cadernos"
   | "lancheiras"
   | "estojos"
+  | "garrafas"
   | "acessorios"
   | "vestuario";
 
@@ -49,6 +50,8 @@ export type Product = {
   price: number;
   /** Preço anterior exibido no anúncio, em centavos, quando houver. */
   oldPrice?: number;
+  /** Data em que o preço foi consultado (dd/mm/aaaa). Padrão: 21/12/2026. */
+  priceCheckedAt?: string;
   image: string;
   imageAlt: string;
   summary: string;
@@ -91,6 +94,13 @@ export const categories: Category[] = [
     short: "Estojos",
     kana: "ペンケース",
     image: "/produtos/estojo-one-piece.webp",
+  },
+  {
+    id: "garrafas",
+    name: "Garrafas Anime",
+    short: "Garrafas",
+    kana: "ボトル",
+    image: "/produtos/garrafa-luffy-gear5.webp",
   },
   {
     id: "acessorios",
@@ -573,7 +583,238 @@ export const products: Product[] = [
     isNew: true,
     createdAt: "2026-12-21",
   },
-
+  {
+    id: "garrafa-luffy-gear5",
+    slug: "garrafa-squeeze-aluminio-luffy-gear-5-one-piece",
+    name: "Garrafa Squeeze Alumínio Luffy Gear 5 One Piece",
+    category: "garrafas",
+    collection: "one-piece",
+    price: 6390,
+    priceCheckedAt: "22/12/2026",
+    image: "/produtos/garrafa-luffy-gear5.webp",
+    imageAlt:
+      "Garrafa squeeze de alumínio com estampa do Luffy em Gear 5, de One Piece (imagem ilustrativa)",
+    summary: "Squeeze de alumínio com o Luffy em Gear 5 para acompanhar a rotina escolar.",
+    description:
+      "Hidratação no modo Gear 5: garrafa squeeze de alumínio com estampa do Luffy em sua forma mais livre, para levar na mochila para a escola, treino ou passeio. Confira capacidade, tipo de tampa e avaliações antes de finalizar.",
+    details: [
+      "Estampa Luffy Gear 5 bem chamativa",
+      "Corpo de alumínio, leve para carregar",
+      "Combina com a mochila One Piece da vitrine",
+      "Confira capacidade e tampa no anúncio",
+    ],
+    affiliateUrl: "https://meli.la/1NrvLJx",
+    bestSeller: false,
+    featured: true,
+    isNew: true,
+    createdAt: "2026-12-22",
+  },
+  {
+    id: "garrafa-naruto-500ml",
+    slug: "squeeze-garrafa-sport-naruto-500ml-aluminio",
+    name: "Squeeze Garrafa Sport Naruto 500ml Alumínio",
+    category: "garrafas",
+    collection: "naruto",
+    price: 2990,
+    priceCheckedAt: "22/12/2026",
+    image: "/produtos/garrafa-naruto-500ml.webp",
+    imageAlt:
+      "Garrafa squeeze sport de alumínio laranja e preta no tema Naruto, 500ml (imagem ilustrativa)",
+    summary: "Squeeze sport de alumínio de 500ml no tema Naruto, com tampa de rosca.",
+    description:
+      "A garrafa baratinha que resolve: squeeze sport de alumínio com 500ml e visual ninja em laranja e preto, tamanho prático para a mochila do dia a dia. Confira tampa, vedação e avaliações antes de finalizar.",
+    details: [
+      "500ml, tamanho prático para a escola",
+      "Alumínio leve com tampa de rosca",
+      "Preço amigo para completar o kit",
+      "Confira vedação e avaliações no anúncio",
+    ],
+    affiliateUrl: "https://meli.la/2CJsocU",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-22",
+  },
+  {
+    id: "garrafa-jujutsu-800ml",
+    slug: "garrafa-inox-termica-800ml-jujutsu-kaisen",
+    name: "Garrafa Inox Térmica 800ml Jujutsu Kaisen",
+    category: "garrafas",
+    collection: "jujutsu-kaisen",
+    price: 5215,
+    priceCheckedAt: "22/12/2026",
+    image: "/produtos/garrafa-jujutsu-800ml.webp",
+    imageAlt:
+      "Garrafa térmica inox preta de 800ml com estampa sombria de Jujutsu Kaisen (imagem ilustrativa)",
+    summary: "Garrafa térmica de inox com 800ml e visual sombrio de Jujutsu Kaisen.",
+    description:
+      "Para quem passa o dia fora: garrafa térmica de inox com 800ml e estampa no clima de Jujutsu Kaisen, capacidade de sobra para escola e treino. Confira tempo de conservação, tampa e avaliações antes de finalizar.",
+    details: [
+      "800ml de capacidade",
+      "Inox térmico para o dia inteiro",
+      "Visual sombrio de Jujutsu Kaisen",
+      "Confira conservação e tampa no anúncio",
+    ],
+    affiliateUrl: "https://meli.la/2QWNaAX",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-22",
+  },
+  {
+    id: "estojo-demon-slayer-clio",
+    slug: "estojo-box-36-pens-demon-slayer-clio",
+    name: "Estojo Box 36 Pens Demon Slayer Clio",
+    category: "estojos",
+    collection: "demon-slayer",
+    price: 5975,
+    priceCheckedAt: "22/12/2026",
+    image: "/produtos/estojo-demon-slayer-clio.webp",
+    imageAlt:
+      "Estojo box verde xadrez e preto no tema Demon Slayer aberto com elásticos para canetas (imagem ilustrativa)",
+    summary: "Estojo box estilo 36 Pens no tema Demon Slayer, para organizar muita caneta.",
+    description:
+      "Organização com respiração concentrada: estojo box no estilo 36 Pens com o xadrez verde de Demon Slayer, espaço para lápis, canetas e marca-textos sem bagunça. Confira capacidade, divisórias e medidas antes de finalizar.",
+    details: [
+      "Formato box estilo 36 Pens",
+      "Xadrez verde marcante de Demon Slayer",
+      "Combina com o caderno Demon Slayer da vitrine",
+      "Confira divisórias e medidas no anúncio",
+    ],
+    affiliateUrl: "https://meli.la/1dwyeYc",
+    bestSeller: false,
+    featured: true,
+    isNew: true,
+    createdAt: "2026-12-22",
+  },
+  {
+    id: "estojo-demon-slayer-preto",
+    slug: "estojo-demon-slayer-preto-estampado",
+    name: "Estojo Demon Slayer Preto Estampado",
+    category: "estojos",
+    collection: "demon-slayer",
+    price: 5500,
+    priceCheckedAt: "22/12/2026",
+    image: "/produtos/estojo-demon-slayer-preto.webp",
+    imageAlt:
+      "Estojo escolar preto estampado no tema Demon Slayer com flores de cerejeira (imagem ilustrativa)",
+    summary: "Estojo preto estampado no tema Demon Slayer, discreto por fora e fã por dentro.",
+    description:
+      "Para quem prefere o visual mais fechado: estojo preto com estampa no clima de Demon Slayer, prático para o material do dia a dia. Confira medidas, compartimentos e avaliações antes de finalizar.",
+    details: [
+      "Preto estampado, fácil de combinar",
+      "Tema Demon Slayer sem exagero",
+      "Confira compartimentos e medidas no anúncio",
+    ],
+    affiliateUrl: "https://meli.la/2GQ2xSN",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-22",
+  },
+  {
+    id: "estojo-naruto-duplo",
+    slug: "estojo-escolar-duplo-naruto-laranja",
+    name: "Estojo Escolar Duplo Naruto Laranja",
+    category: "estojos",
+    collection: "naruto",
+    price: 3590,
+    priceCheckedAt: "22/12/2026",
+    image: "/produtos/estojo-naruto-duplo.webp",
+    imageAlt:
+      "Estojo escolar duplo laranja e preto no tema Naruto com espiral (imagem ilustrativa)",
+    summary: "Estojo duplo laranja no tema Naruto, com dois compartimentos para separar o material.",
+    description:
+      "Dois compartimentos, zero bagunça: estojo duplo em laranja e preto com o clima ninja de Naruto, para separar lápis de caneta e achar tudo rápido. Confira medidas e avaliações antes de finalizar.",
+    details: [
+      "Dois compartimentos com zíper",
+      "Laranja ninja que se acha fácil na mochila",
+      "Preço amigo para completar o kit Naruto",
+      "Confira medidas no anúncio",
+    ],
+    affiliateUrl: "https://meli.la/32JEyEJ",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-22",
+  },
+  {
+    id: "estojo-pokemon-iniciais",
+    slug: "estojo-escolar-duplo-pokemon-iniciais-kanto",
+    name: "Estojo Escolar Duplo Pokémon Iniciais Kanto",
+    category: "estojos",
+    collection: "pokemon",
+    price: 11990,
+    priceCheckedAt: "22/12/2026",
+    image: "/produtos/estojo-pokemon-iniciais.webp",
+    imageAlt:
+      "Estojo escolar duplo amarelo no tema Pokémon com Pikachu e os iniciais de Kanto (imagem ilustrativa)",
+    summary: "Estojo duplo com Pikachu e os iniciais de Kanto, para capturar a organização.",
+    description:
+      "O estojo para quem escolheu todos os iniciais: modelo duplo com o Pikachu e a turma de Kanto em cores vivas, dois compartimentos para organizar o material. Confira medidas, compartimentos e avaliações antes de finalizar.",
+    details: [
+      "Pikachu e iniciais de Kanto na estampa",
+      "Dois compartimentos para organizar",
+      "Combina com a mochila Pikachu da vitrine",
+      "Confira medidas no anúncio",
+    ],
+    affiliateUrl: "https://meli.la/2pQAxFU",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-22",
+  },
+  {
+    id: "estojo-jujutsu-gojo",
+    slug: "estojo-jujutsu-kaisen-satoru-gojo-preto-estampado",
+    name: "Estojo Jujutsu Kaisen Satoru Gojo Preto Estampado",
+    category: "estojos",
+    collection: "jujutsu-kaisen",
+    price: 5000,
+    priceCheckedAt: "22/12/2026",
+    image: "/produtos/estojo-jujutsu-gojo.webp",
+    imageAlt:
+      "Estojo escolar preto estampado com o Gojo de cabelo branco e venda, de Jujutsu Kaisen (imagem ilustrativa)",
+    summary: "Estojo preto estampado com o Gojo, o feiticeiro mais forte guardando suas canetas.",
+    description:
+      "Infinito de organização: estojo preto com estampa do Satoru Gojo, visual sombrio de Jujutsu Kaisen para o material do dia a dia. Confira medidas, compartimentos e avaliações antes de finalizar.",
+    details: [
+      "Estampa do Gojo em preto marcante",
+      "Combina com a camiseta Jujutsu da vitrine",
+      "Confira compartimentos e medidas no anúncio",
+    ],
+    affiliateUrl: "https://meli.la/1T6HRHJ",
+    bestSeller: false,
+    featured: false,
+    isNew: true,
+    createdAt: "2026-12-22",
+  },
+  {
+    id: "mochila-luffy-gear5",
+    slug: "mochila-escolar-one-piece-luffy-gear-5-impermeavel-preto",
+    name: "Mochila Escolar One Piece Luffy Gear 5 Impermeável Preto",
+    category: "mochilas",
+    collection: "one-piece",
+    price: 20360,
+    priceCheckedAt: "22/12/2026",
+    image: "/produtos/mochila-luffy-gear5.webp",
+    imageAlt:
+      "Mochila escolar preta impermeável com o Luffy em Gear 5 na frente, de One Piece (imagem ilustrativa)",
+    summary: "Mochila preta impermeável com o Luffy em Gear 5, a mais chamativa da vitrine.",
+    description:
+      "A mochila de quem quer chegar chegando: modelo preto impermeável com o Luffy em Gear 5 em destaque, para escola e dia a dia sem medo de garoa no caminho. Confira medidas, compartimentos, material e avaliações antes de finalizar.",
+    details: [
+      "Luffy Gear 5 em destaque na frente",
+      "Modelo impermeável para o dia a dia",
+      "Preto que combina com tudo",
+      "Confira medidas e compartimentos no anúncio",
+    ],
+    affiliateUrl: "https://meli.la/1auTK8Y",
+    bestSeller: false,
+    featured: true,
+    isNew: true,
+    createdAt: "2026-12-22",
+  },
 ];
 
 export const productsById: Record<string, Product> = Object.fromEntries(
